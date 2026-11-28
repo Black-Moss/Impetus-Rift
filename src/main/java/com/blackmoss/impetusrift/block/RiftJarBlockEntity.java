@@ -18,6 +18,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+@SuppressWarnings("unused")
 public class RiftJarBlockEntity extends BlockEntity {
     private static final int STABILITY_RECOVERY_RATE = 1;
     private static final int STABILITY_RECOVERY_DELAY = 100;

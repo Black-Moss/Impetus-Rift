@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@SuppressWarnings("unused")
 public class ImpetusNetworkManager extends SavedData {
     public static final Codec<ImpetusNetworkManager> CODEC = RecordCodecBuilder.create(
             builder -> builder

@@ -8,6 +8,10 @@
     "impetusrift:flux_inducer",
     "impetusrift:metaspatial_accumulator",
     "impetusrift:metaspatial_extruder",
-    "impetusrift:extradimensional_monitor"
+    "impetusrift:extradimensional_monitor",
+    "impetusrift:impetus_relay",
+    "impetusrift:impetus_mirror",
+    "impetusrift:impetus_gate",
+    "impetusrift:rift_jar"
   ]
 }

@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.ArrayList;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class ImpetusRelayBlockEntity extends BlockEntity implements IImpetusNode {
     private static final long RELAY_TRANSFER = 1000L;
     private static final long RECENT_ENERGY_WINDOW = 20L;

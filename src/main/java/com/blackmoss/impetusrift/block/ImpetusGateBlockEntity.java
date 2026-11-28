@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+@SuppressWarnings("unused")
 public class ImpetusGateBlockEntity extends BlockEntity implements IImpetusNode {
     private static final long GATE_TRANSFER = 1000L;
     private static final long RECENT_ENERGY_WINDOW = 20L;

@@ -121,25 +121,15 @@ public class ImpetusEnergyBeamRenderer {
                 renderBeamQuads(buffer, pose.pose(), from, to, cameraRelative, partialTick, fade));
     }
 
-    public static void renderBeamImmediate(
-            VertexConsumer buffer,
-            Matrix4fc matrix,
-            Vec3 from,
-            Vec3 to,
-            float partialTick) {
-
-        renderBeamQuads(buffer, matrix, from, to, currentCameraPosition(), partialTick, 1.0F);
-    }
-
     public static float updateFade(BlockPos pos, boolean active) {
-        BeamFadeState state = FADE_STATES.computeIfAbsent(pos, k -> new BeamFadeState());
+        BeamFadeState state = FADE_STATES.computeIfAbsent(pos, _ -> new BeamFadeState());
         Level clientLevel = Minecraft.getInstance().level;
         long now = clientLevel == null ? 0L : clientLevel.getGameTime();
         if (state.lastTime < 0) {
             state.lastTime = now;
             return state.fade;
         }
-        long deltaTicks = Math.max(0L, Math.min(4L, now - state.lastTime));
+        long deltaTicks = Math.clamp(now - state.lastTime, 0L, 4L);
         state.lastTime = now;
         if (active) {
             state.fade = Math.min(1.0F, state.fade + FADE_IN_STEP * deltaTicks);
@@ -170,7 +160,7 @@ public class ImpetusEnergyBeamRenderer {
         return dir.cross(up).normalize();
     }
 
-    private static void renderBeamQuads(
+    public static void renderBeamQuads(
             VertexConsumer buffer,
             Matrix4fc matrix,
             Vec3 from,

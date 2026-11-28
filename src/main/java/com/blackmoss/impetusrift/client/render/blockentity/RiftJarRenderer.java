@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+@SuppressWarnings("unused")
 public final class RiftJarRenderer implements BlockEntityRenderer<RiftJarBlockEntity, RiftJarRenderState> {
     private static final RenderType RIFT_GLOW_TYPE = RenderType.create("ir_rift_jar_glow",
             RenderSetup.builder(TTRenderPipelines.RIFT_GLOW)

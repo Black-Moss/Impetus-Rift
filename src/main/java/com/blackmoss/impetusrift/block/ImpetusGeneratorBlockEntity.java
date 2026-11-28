@@ -31,6 +31,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.ArrayList;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class ImpetusGeneratorBlockEntity extends BlockEntity implements IImpetusNode, EnergyHandler {
     private static final long RECENT_ENERGY_WINDOW = 20L;
     private static final int FE_CAPACITY = 2000;

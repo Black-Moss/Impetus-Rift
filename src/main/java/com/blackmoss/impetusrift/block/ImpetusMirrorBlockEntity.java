@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class ImpetusMirrorBlockEntity extends BlockEntity implements IImpetusNode {
     public static final long MAX_TRANSFER_PER_TRANSACTION = 45L;
     public static final long FLUX_PER_POLLUTION = 1000L;

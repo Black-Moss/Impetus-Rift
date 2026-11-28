@@ -42,6 +42,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Comparator;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTransport, IEssentiaStorage {
     public static final int MAX_ESSENTIA = 250;
     public static final int MAX_RIFT_SIZE = EntityFluxRift.MAX_RIFT_SIZE;

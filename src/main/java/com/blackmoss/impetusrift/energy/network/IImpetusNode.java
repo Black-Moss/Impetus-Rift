@@ -9,6 +9,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Collections;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public interface IImpetusNode {
     default Component getNodeLabel() {
         Level level = getNodeLevel();

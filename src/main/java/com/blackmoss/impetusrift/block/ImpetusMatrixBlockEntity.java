@@ -43,6 +43,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@SuppressWarnings("unused")
 public class ImpetusMatrixBlockEntity extends BlockEntity
         implements IImpetusNode, IGogglesReadout, IInteractWithCaster, ReadOnlyAspectContainer {
     private static final long BASE_CAPACITY = 0L;

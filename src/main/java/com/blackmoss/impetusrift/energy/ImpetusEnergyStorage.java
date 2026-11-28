@@ -3,6 +3,7 @@ package com.blackmoss.impetusrift.energy;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+@SuppressWarnings("unused")
 public class ImpetusEnergyStorage implements IImpetusEnergyStorage {
     private final long maxReceive;
     private final long maxExtract;

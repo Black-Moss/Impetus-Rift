@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+@SuppressWarnings("unused")
 public class ImpetusAltarBaseBlockEntity extends BlockEntity {
     public static final int MAX_UNITS_PER_FACE = 1;
     public static final int MAX_TOTAL_UNITS = 8;

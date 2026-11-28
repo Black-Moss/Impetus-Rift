@@ -33,6 +33,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Comparator;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class MetaspatialAccumulatorBlockEntity extends BlockEntity implements IInteractWithCaster {
     private static final float VIS_PER_STEP = 0.25F;
     private static final int OPERATION_INTERVAL = 10;

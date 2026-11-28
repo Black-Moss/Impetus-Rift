@@ -28,6 +28,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class ImpetusDiffuserBlockEntity extends BlockEntity implements IImpetusNode {
     private static final long BUFFER_CAPACITY = 500L;
     private static final long CHARGE_PER_ITEM = 25L;

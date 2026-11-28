@@ -26,6 +26,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
+@SuppressWarnings("unused")
 public class ExtradimensionalMonitorBlockEntity extends BlockEntity {
     public static final int MODE_SIZE = 0;
     public static final int MODE_STABILITY = 1;

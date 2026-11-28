@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class ImpetusDrainerBlockEntity extends BlockEntity implements IImpetusNode {
     private static final int SCAN_INTERVAL = 60;
     private static final long RECENT_ENERGY_WINDOW = 20L;

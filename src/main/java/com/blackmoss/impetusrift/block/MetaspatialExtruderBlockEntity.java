@@ -36,6 +36,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
+@SuppressWarnings("unused")
 public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInteractWithCaster {
     private static final double EXCLUSION_RANGE = 32.0;
     private static final double ALIGN_TOLERANCE = 2.0;
