@@ -38,7 +38,7 @@ public class ImpetusEnergyBeamRenderer {
     private static final float BREATHE_SPEED = 0.15F;
     private static final float FADE_IN_STEP = 0.03F;
     private static final float FADE_OUT_STEP = 0.05F;
-    private static final Map<BlockPos, BeamFadeState> FADE_STATES = new HashMap<>();
+    private static final Map<BeamKey, BeamFadeState> FADE_STATES = new HashMap<>();
 
     private static final Identifier IMPETUS_BEAM_TEX = ImpetusRift.identifier("textures/misc/impetus_energy_beam.png");
     private static final Identifier PIPELINE_LOC = ImpetusRift.identifier("pipeline/impetus_energy_beam");
@@ -82,14 +82,17 @@ public class ImpetusEnergyBeamRenderer {
 
         for (BlockPos targetPos : targets) {
             Vec3 targetEndpoint = Vec3.atCenterOf(targetPos);
+            boolean receivable = true;
             if (level != null && level.getBlockEntity(targetPos) instanceof IImpetusNode targetNode) {
                 targetEndpoint = targetNode.getBeamEndpoint();
-                if (fade >= 1.0F && !targetNode.canReceive()) {
-                    continue;
-                }
+                receivable = targetNode.canReceive();
+            }
+            float beamFade = Math.min(fade, updateFade(sourcePos, targetPos, receivable));
+            if (beamFade <= 0.0F) {
+                continue;
             }
             Vec3 targetRelative = targetEndpoint.subtract(sourceMin);
-            renderBeam(poseStack, collector, origin, targetRelative, cameraRelative, partialTick, fade);
+            renderBeam(poseStack, collector, origin, targetRelative, cameraRelative, partialTick, beamFade);
         }
     }
 
@@ -122,7 +125,12 @@ public class ImpetusEnergyBeamRenderer {
     }
 
     public static float updateFade(BlockPos pos, boolean active) {
-        BeamFadeState state = FADE_STATES.computeIfAbsent(pos, _ -> new BeamFadeState());
+        return updateFade(pos, null, active);
+    }
+
+    public static float updateFade(BlockPos sourcePos, @Nullable BlockPos targetPos, boolean active) {
+        BeamKey key = new BeamKey(sourcePos, targetPos);
+        BeamFadeState state = FADE_STATES.computeIfAbsent(key, _ -> new BeamFadeState());
         Level clientLevel = Minecraft.getInstance().level;
         long now = clientLevel == null ? 0L : clientLevel.getGameTime();
         if (state.lastTime < 0) {
@@ -136,7 +144,10 @@ public class ImpetusEnergyBeamRenderer {
         } else {
             state.fade = Math.max(0.0F, state.fade - FADE_OUT_STEP * deltaTicks);
             if (state.fade <= 0.0F) {
-                FADE_STATES.remove(pos);
+                FADE_STATES.remove(key);
+                if (targetPos == null) {
+                    FADE_STATES.keySet().removeIf(other -> other.source().equals(sourcePos));
+                }
             }
         }
         return state.fade;
@@ -229,6 +240,9 @@ public class ImpetusEnergyBeamRenderer {
     private static final class BeamFadeState {
         float fade = 0.0F;
         long lastTime = -1L;
+    }
+
+    private record BeamKey(BlockPos source, @Nullable BlockPos target) {
     }
 
     public record SimpleBeamSource(

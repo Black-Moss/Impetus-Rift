@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
@@ -28,6 +29,9 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4fc;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class ImpetusMatrixRenderer implements BlockEntityRenderer<ImpetusMatrixBlockEntity, ImpetusMatrixRenderState> {
     private static final Identifier TEXTURE = TTIds.rl("textures/block/infuser_eldritch.png");
@@ -89,7 +93,15 @@ public final class ImpetusMatrixRenderer implements BlockEntityRenderer<ImpetusM
         state.active = matrix.checkLocation();
         state.unstable = state.stability < 0.0F;
         state.fancyGraphics = Minecraft.getInstance().options.cutoutLeaves().get();
-        state.beamTargets = matrix.getBeamTargetPositions();
+        List<BlockPos> currentTargets = matrix.getBeamTargetPositions();
+        boolean beamActive = (state.active || state.energyRatio > 0.0F)
+                && ImpetusEnergyBeamRenderer.hasReceivableTarget(matrix.getNodeLevel(), currentTargets);
+        state.beamFade = ImpetusEnergyBeamRenderer.updateFade(matrix.getBlockPos(), beamActive);
+        if (!currentTargets.isEmpty()) {
+            state.beamTargets = new ArrayList<>(currentTargets);
+        } else if (state.beamFade <= 0.0F) {
+            state.beamTargets = List.of();
+        }
         state.blockPos = matrix.getBlockPos();
     }
 
@@ -180,12 +192,12 @@ public final class ImpetusMatrixRenderer implements BlockEntityRenderer<ImpetusM
             drawHalo(state, poseStack, collector);
         }
 
-        if (!state.beamTargets.isEmpty() && energized) {
+        if (!state.beamTargets.isEmpty() && state.beamFade > 0.0F) {
             var beamSource = new ImpetusEnergyBeamRenderer.SimpleBeamSource(
                     state.blockPos,
                     state.beamTargets,
                     true);
-            ImpetusEnergyBeamRenderer.renderBeams(beamSource, poseStack, collector, 0);
+            ImpetusEnergyBeamRenderer.renderBeams(beamSource, poseStack, collector, 0, state.beamFade);
         }
     }
 

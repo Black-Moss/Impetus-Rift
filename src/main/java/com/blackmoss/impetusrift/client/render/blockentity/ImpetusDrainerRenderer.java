@@ -35,12 +35,17 @@ public class ImpetusDrainerRenderer implements BlockEntityRenderer<ImpetusDraine
             @NonNull Vec3 cameraPosition,
             ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
-        state.beamTargets = blockEntity.getBeamTargetPositions();
+        List<BlockPos> currentTargets = blockEntity.getBeamTargetPositions();
         state.hasEnergy = blockEntity.getEnergyStored() > 0 || blockEntity.hasRecentEnergy();
         boolean active = state.hasEnergy
                 && ImpetusEnergyBeamRenderer.hasReceivableTarget(
-                blockEntity.getNodeLevel(), state.beamTargets);
+                blockEntity.getNodeLevel(), currentTargets);
         state.fade = ImpetusEnergyBeamRenderer.updateFade(blockEntity.getNodePos(), active);
+        if (!currentTargets.isEmpty()) {
+            state.beamTargets = new ArrayList<>(currentTargets);
+        } else if (state.fade <= 0.0F) {
+            state.beamTargets = List.of();
+        }
         state.blockPos = blockEntity.getNodePos();
     }
 
@@ -50,7 +55,7 @@ public class ImpetusDrainerRenderer implements BlockEntityRenderer<ImpetusDraine
             @NonNull PoseStack poseStack,
             @NonNull SubmitNodeCollector collector,
             @NonNull CameraRenderState camera) {
-        if (state.fade > 0.0F && !state.beamTargets.isEmpty() && state.hasEnergy) {
+        if (state.fade > 0.0F && !state.beamTargets.isEmpty()) {
             var beamSource = new ImpetusEnergyBeamRenderer.SimpleBeamSource(
                     state.blockPos, state.beamTargets, state.hasEnergy);
             ImpetusEnergyBeamRenderer.renderBeams(beamSource, poseStack, collector, 0, state.fade);

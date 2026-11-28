@@ -15,5 +15,6 @@ public class ImpetusMatrixRenderState extends BlockEntityRenderState {
     public float startUp;
     public boolean fancyGraphics;
     public List<BlockPos> beamTargets = new ArrayList<>();
+    public float beamFade;
     public BlockPos blockPos;
 }
