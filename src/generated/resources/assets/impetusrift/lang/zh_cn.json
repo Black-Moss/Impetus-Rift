@@ -60,5 +60,5 @@
   "tooltip.impetusrift.charge": "元动能量：%s / %s",
   "tooltip.impetusrift.impetus_energy": "元动能量：%s / %s",
   "tooltip.impetusrift.thruster": "助推器燃料：%s / %s",
-  "tooltip.impetusrift.unknown": "未知节点"
+  "tooltip.impetusrift.unknown_node": "未知节点"
 }

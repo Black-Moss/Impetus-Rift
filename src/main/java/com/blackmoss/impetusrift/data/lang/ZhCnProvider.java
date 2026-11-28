@@ -76,7 +76,7 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
     }
 
     private void tooltip() {
-        addTooltip("unknown", "未知节点");
+        addTooltip("unknown_node", "未知节点");
         addTooltip("impetus_energy", "元动能量：%s / %s");
         addTooltip("charge", "元动能量：%s / %s");
         addTooltip("thruster", "助推器燃料：%s / %s");

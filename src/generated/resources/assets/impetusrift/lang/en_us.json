@@ -60,5 +60,5 @@
   "tooltip.impetusrift.impetus_energy": "Impetus Energy: %s / %s",
   "tooltip.impetusrift.thaumostatic_elytra.charge": "Impetus Energy: %s / %s",
   "tooltip.impetusrift.thaumostatic_elytra.thruster": "Thruster Fuel: %s / %s",
-  "tooltip.impetusrift.unknown": "Unknown Node"
+  "tooltip.impetusrift.unknown_node": "Unknown Node"
 }

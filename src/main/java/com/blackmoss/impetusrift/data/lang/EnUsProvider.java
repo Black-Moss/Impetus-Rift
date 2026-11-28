@@ -76,7 +76,7 @@ public class EnUsProvider extends LazyCatLanguageProvider {
     }
 
     private void tooltip() {
-        addTooltip("unknown", "Unknown Node");
+        addTooltip("unknown_node", "Unknown Node");
         addTooltip("impetus_energy", "Impetus Energy: %s / %s");
         addTooltip("thaumostatic_elytra.charge", "Impetus Energy: %s / %s");
         addTooltip("thaumostatic_elytra.thruster", "Thruster Fuel: %s / %s");
