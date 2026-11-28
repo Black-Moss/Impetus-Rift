@@ -67,6 +67,14 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
         this.ticks = (int) (Math.random() * STABILITY_DECAY_INTERVAL);
     }
 
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide()) {
+            updateInstalledUnits();
+        }
+    }
+
     public static void staticTick(
             Level level,
             BlockPos pos,
@@ -131,8 +139,25 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
             installedUnits = total;
             long newCapacity = installedUnits * ImpetusAltarBaseBlockEntity.ENERGY_PER_UNIT;
             energyStorage.setCapacity(newCapacity);
+            trimExcessConnections(Math.clamp(installedUnits, 0, ImpetusAltarBaseBlockEntity.MAX_TOTAL_UNITS));
             setChanged();
             syncToClient();
+        }
+    }
+
+    private void trimExcessConnections(int maxPorts) {
+        if (level == null) return;
+        ImpetusNetworkManager manager = ImpetusNetworkManager.get(level);
+        if (manager == null) return;
+        List<ImpetusConnection> inputs = manager.getConnectionsTo(worldPosition);
+        for (int i = maxPorts; i < inputs.size(); i++) {
+            ImpetusConnection connection = inputs.get(i);
+            manager.removeConnection(connection.sourcePos(), connection.targetPos());
+        }
+        List<ImpetusConnection> outputs = manager.getConnectionsFrom(worldPosition);
+        for (int i = maxPorts; i < outputs.size(); i++) {
+            ImpetusConnection connection = outputs.get(i);
+            manager.removeConnection(connection.sourcePos(), connection.targetPos());
         }
     }
 
@@ -221,7 +246,8 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
 
     @Override
     public ImpetusNodePorts getPorts() {
-        return ImpetusNodePorts.of(3, 3);
+        int ports = Math.clamp(installedUnits, 0, ImpetusAltarBaseBlockEntity.MAX_TOTAL_UNITS);
+        return ImpetusNodePorts.of(ports, ports);
     }
 
     @Override
@@ -363,7 +389,7 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
         stability = Math.clamp(input.getFloatOr("Stability", 0.0F), MIN_STABILITY, MAX_STABILITY);
         stabilityGain = Math.max(0.0F, input.getFloatOr("StabilityGain", 0.0F));
         ticks = Math.max(0, input.getIntOr("Ticks", 0));
-        installedUnits = Math.clamp(input.getIntOr("InstalledUnits", 0), 0, 8);
+        installedUnits = Math.clamp(input.getIntOr("InstalledUnits", 0), 0, ImpetusAltarBaseBlockEntity.MAX_TOTAL_UNITS * 2);
         input.child("EnergyStorage").ifPresent(energyStorage::readFromNBT);
         energyStorage.setCapacity(installedUnits * ImpetusAltarBaseBlockEntity.ENERGY_PER_UNIT);
         int count = Math.clamp(input.getIntOr("BeamTargets", 0), 0, 64);
