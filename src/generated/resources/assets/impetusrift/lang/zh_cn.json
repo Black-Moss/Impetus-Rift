@@ -57,8 +57,8 @@
   "jade.impetusrift.impetus_node.stability": "稳定度：%1$s",
   "research.impetusrift.unlock_impetuology.title": "发现：元动学",
   "research_category.impetusrift.impetuology": "元动学",
-  "tooltip.impetusrift.charge": "元动能量：%s / %s",
   "tooltip.impetusrift.impetus_energy": "元动能量：%s / %s",
-  "tooltip.impetusrift.thruster": "助推器燃料：%s / %s",
+  "tooltip.impetusrift.thaumostatic_elytra.charge": "元动能量：%s / %s",
+  "tooltip.impetusrift.thaumostatic_elytra.thruster": "助推器燃料：%s / %s",
   "tooltip.impetusrift.unknown_node": "未知节点"
 }
