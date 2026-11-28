@@ -1,7 +1,7 @@
 package com.blackmoss.impetusrift.compat.jade;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.energy.network.IImpetusNode;
+import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntity;

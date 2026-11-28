@@ -1,4 +1,4 @@
-package com.blackmoss.impetusrift.energy.network;
+package com.blackmoss.impetusrift.api.network;
 
 public record ImpetusNodePorts(int inputs, int outputs) {
     public static final ImpetusNodePorts NONE = new ImpetusNodePorts(0, 0);

@@ -1,7 +1,7 @@
 package com.blackmoss.impetusrift.event;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.energy.network.IImpetusNode;
+import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import com.blackmoss.impetusrift.item.ImpetusLinkerItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.TriState;

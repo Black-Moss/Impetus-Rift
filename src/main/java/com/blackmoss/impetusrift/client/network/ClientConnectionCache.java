@@ -1,6 +1,6 @@
 package com.blackmoss.impetusrift.client.network;
 
-import com.blackmoss.impetusrift.energy.network.ImpetusConnection;
+import com.blackmoss.impetusrift.api.network.ImpetusConnection;
 import net.minecraft.core.BlockPos;
 
 import java.util.ArrayList;

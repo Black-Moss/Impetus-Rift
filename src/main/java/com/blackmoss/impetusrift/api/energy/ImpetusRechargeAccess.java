@@ -1,13 +1,10 @@
-package com.blackmoss.impetusrift.energy;
+package com.blackmoss.impetusrift.api.energy;
 
 import com.blackmoss.impetusrift.registry.IRDataComponents;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 public final class ImpetusRechargeAccess {
-    private ImpetusRechargeAccess() {
-    }
-
     public static @Nullable ImpetusChargeProfile profile(ItemStack stack) {
         return stack.isEmpty() ? null : stack.get(IRDataComponents.IMPETUS_RECHARGEABLE.get());
     }
@@ -38,17 +35,16 @@ public final class ImpetusRechargeAccess {
         stack.set(IRDataComponents.IMPETUS_ENERGY.get(), Math.clamp(charge, 0, profile.capacity()));
     }
 
-    public static int addCharge(ItemStack stack, int amount) {
+    public static void addCharge(ItemStack stack, int amount) {
         ImpetusChargeProfile profile = profile(stack);
         if (profile == null) {
-            return 0;
+            return;
         }
         int current = getCharge(stack);
         int added = Math.clamp(amount, 0, profile.capacity() - current);
         if (added > 0) {
             stack.set(IRDataComponents.IMPETUS_ENERGY.get(), current + added);
         }
-        return added;
     }
 
     public static boolean consumeCharge(ItemStack stack, int amount) {

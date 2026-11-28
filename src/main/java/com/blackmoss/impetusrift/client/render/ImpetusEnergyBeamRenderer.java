@@ -1,8 +1,8 @@
 package com.blackmoss.impetusrift.client.render;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.energy.network.IImpetusNode;
-import com.blackmoss.impetusrift.energy.network.ImpetusNodePorts;
+import com.blackmoss.impetusrift.api.network.IImpetusNode;
+import com.blackmoss.impetusrift.api.network.ImpetusNodePorts;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;

@@ -1,8 +1,8 @@
 package com.blackmoss.impetusrift.registry;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.energy.ImpetusChargeDisplay;
-import com.blackmoss.impetusrift.energy.ImpetusChargeProfile;
+import com.blackmoss.impetusrift.api.energy.ImpetusChargeDisplay;
+import com.blackmoss.impetusrift.api.energy.ImpetusChargeProfile;
 import com.blackmoss.impetusrift.item.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Unit;

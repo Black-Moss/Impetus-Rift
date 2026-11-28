@@ -1,4 +1,4 @@
-package com.blackmoss.impetusrift.energy;
+package com.blackmoss.impetusrift.api.energy;
 
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;

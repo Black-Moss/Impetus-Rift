@@ -1,4 +1,4 @@
-package com.blackmoss.impetusrift.energy;
+package com.blackmoss.impetusrift.api.energy;
 
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;

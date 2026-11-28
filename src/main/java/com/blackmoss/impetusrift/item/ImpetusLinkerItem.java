@@ -2,9 +2,9 @@ package com.blackmoss.impetusrift.item;
 
 import com.blackmoss.impetusrift.block.ImpetusMirrorBlock;
 import com.blackmoss.impetusrift.block.ImpetusMirrorBlockEntity;
-import com.blackmoss.impetusrift.energy.network.IImpetusNode;
-import com.blackmoss.impetusrift.energy.network.ImpetusConnection;
-import com.blackmoss.impetusrift.energy.network.ImpetusNetworkManager;
+import com.blackmoss.impetusrift.api.network.IImpetusNode;
+import com.blackmoss.impetusrift.api.network.ImpetusConnection;
+import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
 import com.blackmoss.impetusrift.registry.IRDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;

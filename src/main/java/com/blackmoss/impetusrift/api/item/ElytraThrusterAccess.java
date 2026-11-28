@@ -1,4 +1,4 @@
-package com.blackmoss.impetusrift.energy;
+package com.blackmoss.impetusrift.api.item;
 
 import com.blackmoss.impetusrift.registry.IRDataComponents;
 import net.minecraft.world.item.ItemStack;
@@ -6,9 +6,6 @@ import org.jspecify.annotations.Nullable;
 
 public final class ElytraThrusterAccess {
     public static final int THRUSTER_CAPACITY = 1500;
-
-    private ElytraThrusterAccess() {
-    }
 
     public static boolean hasThruster(ItemStack stack) {
         return !stack.isEmpty() && stack.has(IRDataComponents.ELYTRA_THRUSTER.get());
@@ -37,17 +34,16 @@ public final class ElytraThrusterAccess {
                 new ElytraThruster(Math.clamp(fuel, 0, capacity), capacity));
     }
 
-    public static int addFuel(ItemStack stack, int amount) {
+    public static void addFuel(ItemStack stack, int amount) {
         ElytraThruster thruster = stack.get(IRDataComponents.ELYTRA_THRUSTER.get());
         if (thruster == null) {
-            return 0;
+            return;
         }
         int added = Math.clamp(amount, 0, thruster.capacity() - thruster.fuel());
         if (added > 0) {
             stack.set(IRDataComponents.ELYTRA_THRUSTER.get(),
                     new ElytraThruster(thruster.fuel() + added, thruster.capacity()));
         }
-        return added;
     }
 
     public static boolean consumeFuel(ItemStack stack, int amount) {

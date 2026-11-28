@@ -1,12 +1,12 @@
 package com.blackmoss.impetusrift.block;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.energy.IntStateJournal;
-import com.blackmoss.impetusrift.energy.ImpetusEnergyStorage;
-import com.blackmoss.impetusrift.energy.network.IImpetusNode;
-import com.blackmoss.impetusrift.energy.network.ImpetusConnection;
-import com.blackmoss.impetusrift.energy.network.ImpetusNetworkManager;
-import com.blackmoss.impetusrift.energy.network.ImpetusNodePorts;
+import com.blackmoss.impetusrift.api.energy.IntStateJournal;
+import com.blackmoss.impetusrift.api.energy.ImpetusEnergyStorage;
+import com.blackmoss.impetusrift.api.network.IImpetusNode;
+import com.blackmoss.impetusrift.api.network.ImpetusConnection;
+import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
+import com.blackmoss.impetusrift.api.network.ImpetusNodePorts;
 import com.blackmoss.impetusrift.registry.IRBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

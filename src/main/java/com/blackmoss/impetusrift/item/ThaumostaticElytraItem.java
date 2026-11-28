@@ -1,6 +1,6 @@
 package com.blackmoss.impetusrift.item;
 
-import com.blackmoss.impetusrift.energy.ImpetusRechargeAccess;
+import com.blackmoss.impetusrift.api.energy.ImpetusRechargeAccess;
 import com.leclowndu93150.thaumaturge.content.equipment.VoidGearItem;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

@@ -1,8 +1,8 @@
 package com.blackmoss.impetusrift.mixin;
 
-import com.blackmoss.impetusrift.energy.ImpetusEnergyStorage;
-import com.blackmoss.impetusrift.energy.network.IImpetusNode;
-import com.blackmoss.impetusrift.energy.network.ImpetusNodePorts;
+import com.blackmoss.impetusrift.api.energy.ImpetusEnergyStorage;
+import com.blackmoss.impetusrift.api.network.IImpetusNode;
+import com.blackmoss.impetusrift.api.network.ImpetusNodePorts;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityVoidSiphon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;

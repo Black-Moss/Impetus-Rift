@@ -1,4 +1,4 @@
-package com.blackmoss.impetusrift.energy.network;
+package com.blackmoss.impetusrift.api.network;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

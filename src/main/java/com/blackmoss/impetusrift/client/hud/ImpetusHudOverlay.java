@@ -1,10 +1,10 @@
 package com.blackmoss.impetusrift.client.hud;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.energy.ElytraThrusterAccess;
-import com.blackmoss.impetusrift.energy.ImpetusChargeDisplay;
-import com.blackmoss.impetusrift.energy.ImpetusChargeProfile;
-import com.blackmoss.impetusrift.energy.ImpetusRechargeAccess;
+import com.blackmoss.impetusrift.api.item.ElytraThrusterAccess;
+import com.blackmoss.impetusrift.api.energy.ImpetusChargeDisplay;
+import com.blackmoss.impetusrift.api.energy.ImpetusChargeProfile;
+import com.blackmoss.impetusrift.api.energy.ImpetusRechargeAccess;
 import com.blackmoss.impetusrift.registry.IRItems;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;

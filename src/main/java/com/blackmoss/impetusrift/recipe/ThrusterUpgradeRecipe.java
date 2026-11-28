@@ -1,8 +1,8 @@
 package com.blackmoss.impetusrift.recipe;
 
-import com.blackmoss.impetusrift.energy.ElytraThruster;
-import com.blackmoss.impetusrift.energy.ElytraThrusterAccess;
-import com.blackmoss.impetusrift.energy.ImpetusRechargeAccess;
+import com.blackmoss.impetusrift.api.item.ElytraThruster;
+import com.blackmoss.impetusrift.api.item.ElytraThrusterAccess;
+import com.blackmoss.impetusrift.api.energy.ImpetusRechargeAccess;
 import com.blackmoss.impetusrift.registry.IRDataComponents;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

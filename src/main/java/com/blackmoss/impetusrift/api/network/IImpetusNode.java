@@ -1,4 +1,4 @@
-package com.blackmoss.impetusrift.energy.network;
+package com.blackmoss.impetusrift.api.network;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

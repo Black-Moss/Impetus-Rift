@@ -1,4 +1,4 @@
-package com.blackmoss.impetusrift.energy.network;
+package com.blackmoss.impetusrift.api.network;
 
 import com.blackmoss.impetusrift.ImpetusRift;
 import com.blackmoss.impetusrift.network.ClientboundConnectionsSyncPayload;
