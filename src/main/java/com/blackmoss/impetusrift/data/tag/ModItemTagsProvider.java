@@ -17,7 +17,7 @@ public final class ModItemTagsProvider extends ItemTagsProvider {
     }
 
     @Override
-    protected void addTags(HolderLookup.@NonNull Provider lookupProvider) {
+    protected void addTags(HolderLookup.@NonNull Provider registries) {
         tag(IRItemTags.GLIDERS)
                 .add(Items.ELYTRA)
                 .add(IRItems.THAUMOSTATIC_ELYTRA.get());

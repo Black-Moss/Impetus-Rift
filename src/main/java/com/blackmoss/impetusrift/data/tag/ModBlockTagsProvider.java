@@ -16,7 +16,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
     }
 
     @Override
-    protected void addTags(HolderLookup.@NonNull Provider lookupProvider) {
+    protected void addTags(HolderLookup.@NonNull Provider registries) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(IRBlocks.IMPETUS_DRAINER.get())
                 .add(IRBlocks.IMPETUS_DIFFUSER.get())
