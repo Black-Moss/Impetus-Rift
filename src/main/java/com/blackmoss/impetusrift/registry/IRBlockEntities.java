@@ -2,6 +2,7 @@ package com.blackmoss.impetusrift.registry;
 
 import com.blackmoss.impetusrift.ImpetusRift;
 import com.blackmoss.impetusrift.block.*;
+import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -65,6 +66,7 @@ public final class IRBlockEntities {
             BLOCK_ENTITIES.register("metaspatial_extruder",
                     () -> new BlockEntityType<>(MetaspatialExtruderBlockEntity::new, Set.of(IRBlocks.METASPATIAL_EXTRUDER.get())));
 
-    private IRBlockEntities() {
-    }
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlembicNodeBlockEntity>> ALEMBIC_NODE =
+            BLOCK_ENTITIES.register("alembic_node",
+                    () -> new BlockEntityType<>(AlembicNodeBlockEntity::new, Set.of(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get())));
 }
