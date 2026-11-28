@@ -58,6 +58,8 @@ public class EnUsProvider extends LazyCatLanguageProvider {
 
         addConfiguration("thruster_super_boost_multiplier", "Thruster Super Boost Multiplier");
         addConfiguration("thruster_super_boost_min_speed", "Thruster Super Boost Min Speed");
+
+        addConfiguration("impetus_drainer_extract_interval", "Impetus Drainer Extract Interval");
     }
 
     private void jade() {

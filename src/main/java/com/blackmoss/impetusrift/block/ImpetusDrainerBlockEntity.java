@@ -6,6 +6,7 @@ import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import com.blackmoss.impetusrift.api.network.ImpetusConnection;
 import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
 import com.blackmoss.impetusrift.api.network.ImpetusNodePorts;
+import com.blackmoss.impetusrift.config.ImpetusRiftServerConfig;
 import com.blackmoss.impetusrift.registry.IRBlockEntities;
 import com.leclowndu93150.thaumaturge.content.entity.EntityFluxRift;
 import net.minecraft.core.BlockPos;
@@ -62,6 +63,10 @@ public class ImpetusDrainerBlockEntity extends BlockEntity implements IImpetusNo
         drainer.tick();
     }
 
+    private static int extractInterval() {
+        return Math.max(1, ImpetusRiftServerConfig.IMPETUS_DRAINER_EXTRACT_INTERVAL.get());
+    }
+
     public static long calcEnergyForSize(int size) {
         return (long) Math.floor(
                 0.5 * StrictMath.exp(-(size - 172.0) * (size - 172.0) / 11250.0) * size + 1.0);
@@ -93,7 +98,7 @@ public class ImpetusDrainerBlockEntity extends BlockEntity implements IImpetusNo
             setChanged();
         }
 
-        if (boundRift != null && enabled) {
+        if (boundRift != null && enabled && ticks % extractInterval() == 0) {
             extractEnergyFromRift();
         }
 

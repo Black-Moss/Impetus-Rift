@@ -58,6 +58,8 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
 
         addConfiguration("thruster_super_boost_multiplier", "助推器超级加速倍率");
         addConfiguration("thruster_super_boost_min_speed", "助推器超级加速最小速度");
+
+        addConfiguration("impetus_drainer_extract_interval", "元动汲取仪汲取间隔");
     }
 
     private void jade() {

@@ -14,6 +14,7 @@
   "block.impetusrift.rift_jar": "Rift Jar",
   "config.jade.plugin_impetusrift.impetus_energy": "Impetus Energy",
   "config.jade.plugin_impetusrift.impetus_node": "Impetus Node",
+  "impetusrift.configuration.impetus_drainer_extract_interval": "Impetus Drainer Extract Interval",
   "impetusrift.configuration.thruster_super_boost_hold_time": "Thruster Super Boost Hold Time",
   "impetusrift.configuration.thruster_super_boost_min_speed": "Thruster Super Boost Min Speed",
   "impetusrift.configuration.thruster_super_boost_multiplier": "Thruster Super Boost Multiplier",

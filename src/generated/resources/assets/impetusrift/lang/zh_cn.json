@@ -14,6 +14,7 @@
   "block.impetusrift.rift_jar": "裂隙罐子",
   "config.jade.plugin_impetusrift.impetus_energy": "元动能量",
   "config.jade.plugin_impetusrift.impetus_node": "元动节点",
+  "impetusrift.configuration.impetus_drainer_extract_interval": "元动汲取仪汲取间隔",
   "impetusrift.configuration.thruster_super_boost_hold_time": "助推器超级加速长按时间",
   "impetusrift.configuration.thruster_super_boost_min_speed": "助推器超级加速最小速度",
   "impetusrift.configuration.thruster_super_boost_multiplier": "助推器超级加速倍率",
