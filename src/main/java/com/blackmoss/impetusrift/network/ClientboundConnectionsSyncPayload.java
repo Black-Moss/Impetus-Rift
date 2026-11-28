@@ -18,7 +18,7 @@ public record ClientboundConnectionsSyncPayload(List<ImpetusConnection> connecti
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundConnectionsSyncPayload> STREAM_CODEC =
             StreamCodec.composite(
-                    ImpetusConnection.STREAM_CODEC.apply(ByteBufCodecs.list()),
+                    ImpetusConnection.STREAM_CODEC.apply(ByteBufCodecs.list(4096)),
                     ClientboundConnectionsSyncPayload::connections,
                     ClientboundConnectionsSyncPayload::new
             );

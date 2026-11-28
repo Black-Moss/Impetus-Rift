@@ -78,8 +78,16 @@ public class ImpetusAltarBaseBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable BlockState getStateForPlacement(@NonNull BlockPlaceContext context) {
+        Level level = context.getLevel();
+        BlockPos placePos = context.getClickedPos();
+        if (!level.getBlockState(placePos).canBeReplaced(context)) {
+            placePos = placePos.relative(context.getClickedFace());
+        }
+        Direction facing = level.getBlockState(placePos.below()).is(IRBlocks.IMPETUS_MATRIX.get())
+                ? Direction.DOWN
+                : Direction.UP;
         return defaultBlockState()
-                .setValue(FACING, Direction.UP)
+                .setValue(FACING, facing)
                 .setValue(CELL_NORTH, false)
                 .setValue(CELL_SOUTH, false)
                 .setValue(CELL_WEST, false)

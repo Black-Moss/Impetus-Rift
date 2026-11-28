@@ -44,7 +44,6 @@ public class MetaspatialAccumulatorBlockEntity extends BlockEntity implements II
     private EntityFluxRift rift;
     private int oldSeed;
     private int oldSize;
-    private float oldStability;
     private int ticks = 0;
 
     public MetaspatialAccumulatorBlockEntity(BlockPos pos, BlockState state) {
@@ -111,7 +110,6 @@ public class MetaspatialAccumulatorBlockEntity extends BlockEntity implements II
         rift = found;
         oldSeed = found.shapeSeed();
         oldSize = found.currentSize();
-        oldStability = found.stabilityValue();
         ticks = 0;
         level.playSound(
                 null,
@@ -255,7 +253,6 @@ public class MetaspatialAccumulatorBlockEntity extends BlockEntity implements II
         output.putBoolean("Operating", operating);
         output.putInt("OldSeed", oldSeed);
         output.putInt("OldSize", oldSize);
-        output.putFloat("OldStability", oldStability);
     }
 
     @Override
@@ -264,7 +261,6 @@ public class MetaspatialAccumulatorBlockEntity extends BlockEntity implements II
         operating = input.getBooleanOr("Operating", false);
         oldSeed = input.getIntOr("OldSeed", 0);
         oldSize = input.getIntOr("OldSize", 0);
-        oldStability = input.getFloatOr("OldStability", 0.0F);
     }
 
     @Override

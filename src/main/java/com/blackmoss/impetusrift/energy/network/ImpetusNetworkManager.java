@@ -224,6 +224,11 @@ public class ImpetusNetworkManager extends SavedData {
                 source.onEnergyChanged();
                 target.onEnergyChanged();
 
+                BlockPos sourcePos = source.getNodePos();
+                if (source.isBulkStorage() && target.isBulkStorage() && sourcePos != null) {
+                    matrixTransferAccumulator.merge(sourcePos, received, Long::sum);
+                }
+
                 if (level instanceof ServerLevel serverLevel) {
                     NetworkTickHandler.damageEntitiesInBeam(
                             serverLevel, conn.sourcePos(), conn.targetPos(), received);
@@ -252,8 +257,12 @@ public class ImpetusNetworkManager extends SavedData {
     }
 
     private long calculateMatrixToMatrixTransfer(IImpetusNode source) {
+        BlockPos sourcePos = source.getNodePos();
+        if (sourcePos == null) {
+            return 0;
+        }
         long maxPerSecond = (long) (source.getMaxEnergyStored() * ImpetusConnection.MATRIX_TO_MATRIX_RATE);
-        long alreadyTransferred = matrixTransferAccumulator.getOrDefault(source.getNodePos(), 0L);
+        long alreadyTransferred = matrixTransferAccumulator.getOrDefault(sourcePos, 0L);
         long remaining = maxPerSecond - alreadyTransferred;
 
         if (remaining <= 0) {

@@ -4,6 +4,8 @@ import com.blackmoss.impetusrift.registry.IRBlockEntities;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -47,6 +49,29 @@ public class ImpetusMatrixBlock extends BaseEntityBlock {
             return matrix.getComparatorOutput();
         }
         return 0;
+    }
+
+    @Override
+    public void setPlacedBy(
+            @NonNull Level level,
+            @NonNull BlockPos pos,
+            @NonNull BlockState state,
+            @Nullable LivingEntity placer,
+            @NonNull ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide()) {
+            return;
+        }
+        alignPedestal(level, pos.below(), Direction.UP);
+        alignPedestal(level, pos.above(), Direction.DOWN);
+    }
+
+    private static void alignPedestal(Level level, BlockPos pos, Direction facing) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ImpetusAltarBaseBlock
+                && state.getValue(ImpetusAltarBaseBlock.FACING) != facing) {
+            level.setBlockAndUpdate(pos, state.setValue(ImpetusAltarBaseBlock.FACING, facing));
+        }
     }
 
     @Nullable

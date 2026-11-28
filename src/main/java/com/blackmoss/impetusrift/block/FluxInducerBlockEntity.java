@@ -1,6 +1,7 @@
 package com.blackmoss.impetusrift.block;
 
 import com.blackmoss.impetusrift.ImpetusRift;
+import com.blackmoss.impetusrift.energy.IntStateJournal;
 import com.blackmoss.impetusrift.registry.IRBlockEntities;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
@@ -50,6 +51,9 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
 
     private int storedEssentia;
     private int ticks;
+    private long revision;
+    private final IntStateJournal storedJournal = new IntStateJournal(
+            () -> storedEssentia, value -> storedEssentia = value, this::markStoredChanged);
 
     public FluxInducerBlockEntity(BlockPos pos, BlockState state) {
         super(IRBlockEntities.FLUX_INDUCER.get(), pos, state);
@@ -83,6 +87,7 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
         int accepted = Math.min(amount, MAX_ESSENTIA - storedEssentia);
         if (accepted > 0) {
             storedEssentia += accepted;
+            revision++;
             setChanged();
             syncToClient();
         }
@@ -136,7 +141,7 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
         if (length < 0.01D) {
             return;
         }
-        int steps = (int) Math.min(24, length * 2);
+        int steps = Math.max(1, (int) Math.min(24, length * 2));
         for (int i = 0; i <= steps; i++) {
             Vec3 p = from.add(dir.scale(i / (double) steps));
             server.sendParticles(ParticleTypes.SMOKE, p.x, p.y, p.z, 1, 0.05D, 0.05D, 0.05D, 0.0D);
@@ -239,11 +244,15 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
             return 0;
         }
         int accepted = Math.min(amount, MAX_ESSENTIA - storedEssentia);
-        if (accepted > 0) {
-            storedEssentia += accepted;
-            setChanged();
-            syncToClient();
+        if (accepted <= 0) {
+            return 0;
         }
+        if (transaction != null) {
+            storedJournal.record(transaction);
+        }
+        storedEssentia += accepted;
+        revision++;
+        markStoredChanged();
         return accepted;
     }
 
@@ -254,7 +263,12 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
 
     @Override
     public long contentRevision() {
-        return storedEssentia;
+        return revision;
+    }
+
+    private void markStoredChanged() {
+        setChanged();
+        syncToClient();
     }
 
     protected final void syncToClient() {
@@ -274,7 +288,7 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
     @Override
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
-        storedEssentia = input.getIntOr("Essentia", 0);
+        storedEssentia = Math.clamp(input.getIntOr("Essentia", 0), 0, MAX_ESSENTIA);
     }
 
     @Override
@@ -315,7 +329,6 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
                 }
                 int moved = EssentiaTransfer.transfer(source, side.getOpposite(), this, side, held, 1, false);
                 if (moved > 0) {
-                    storedEssentia += moved;
                     setChanged();
                     syncToClient();
                 }
@@ -353,6 +366,7 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
         }
 
         storedEssentia -= required;
+        revision++;
         rift.resize(rift.currentSize() + 1);
         rift.nudgeStability();
         spawnFeedParticles(rift);

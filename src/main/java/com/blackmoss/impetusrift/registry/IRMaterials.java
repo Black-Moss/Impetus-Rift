@@ -29,7 +29,4 @@ public final class IRMaterials {
             TTItemTags.INGOTS_VOID_METAL,
             ASSET_RIFT_TRAVELLER
     );
-
-    public IRMaterials() {
-    }
 }

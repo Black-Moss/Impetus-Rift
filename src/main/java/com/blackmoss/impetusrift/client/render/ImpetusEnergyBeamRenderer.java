@@ -21,6 +21,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import org.joml.Matrix4fc;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -132,14 +133,14 @@ public class ImpetusEnergyBeamRenderer {
 
     public static float updateFade(BlockPos pos, boolean active) {
         BeamFadeState state = FADE_STATES.computeIfAbsent(pos, k -> new BeamFadeState());
-        long now = System.currentTimeMillis();
+        Level clientLevel = Minecraft.getInstance().level;
+        long now = clientLevel == null ? 0L : clientLevel.getGameTime();
         if (state.lastTime < 0) {
             state.lastTime = now;
             return state.fade;
         }
-        long deltaMs = Math.min(200L, now - state.lastTime);
+        long deltaTicks = Math.max(0L, Math.min(4L, now - state.lastTime));
         state.lastTime = now;
-        float deltaTicks = deltaMs / 50.0F;
         if (active) {
             state.fade = Math.min(1.0F, state.fade + FADE_IN_STEP * deltaTicks);
         } else {
@@ -256,7 +257,7 @@ public class ImpetusEnergyBeamRenderer {
         }
 
         @Override
-        public Level getNodeLevel() {
+        public @Nullable Level getNodeLevel() {
             return null;
         }
 

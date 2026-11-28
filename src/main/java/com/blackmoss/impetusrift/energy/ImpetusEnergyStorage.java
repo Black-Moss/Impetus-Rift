@@ -72,7 +72,7 @@ public class ImpetusEnergyStorage implements IImpetusEnergyStorage {
     }
 
     public void readFromNBT(ValueInput input) {
-        this.energy = input.getLongOr("Energy", 0);
+        this.energy = Math.clamp(input.getLongOr("Energy", 0L), 0L, capacity);
     }
 
     public void writeToNBT(ValueOutput output) {
@@ -85,9 +85,10 @@ public class ImpetusEnergyStorage implements IImpetusEnergyStorage {
     }
 
     public void setCapacity(long newCapacity) {
-        this.capacity = newCapacity;
+        this.capacity = Math.max(0L, newCapacity);
         if (this.energy > this.capacity) {
             this.energy = this.capacity;
+            onEnergyChanged();
         }
     }
 

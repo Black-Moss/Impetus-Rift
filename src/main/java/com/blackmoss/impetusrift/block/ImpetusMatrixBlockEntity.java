@@ -359,13 +359,13 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
     @Override
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
-        stability = input.getFloatOr("Stability", 0.0F);
-        stabilityGain = input.getFloatOr("StabilityGain", 0.0F);
-        ticks = input.getIntOr("Ticks", 0);
-        installedUnits = input.getIntOr("InstalledUnits", 0);
+        stability = Math.clamp(input.getFloatOr("Stability", 0.0F), MIN_STABILITY, MAX_STABILITY);
+        stabilityGain = Math.max(0.0F, input.getFloatOr("StabilityGain", 0.0F));
+        ticks = Math.max(0, input.getIntOr("Ticks", 0));
+        installedUnits = Math.clamp(input.getIntOr("InstalledUnits", 0), 0, 8);
         input.child("EnergyStorage").ifPresent(energyStorage::readFromNBT);
         energyStorage.setCapacity(installedUnits * ImpetusAltarBaseBlockEntity.ENERGY_PER_UNIT);
-        int count = input.getIntOr("BeamTargets", 0);
+        int count = Math.clamp(input.getIntOr("BeamTargets", 0), 0, 64);
         connectedTargets = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
             int x = input.getIntOr("BT" + i + "X", 0);
@@ -401,7 +401,7 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
 
     @Override
     public AspectList getAspects() {
-        return null;
+        return AspectList.EMPTY;
     }
 
     @Override

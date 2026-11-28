@@ -29,6 +29,7 @@ import java.util.UUID;
 public class ExtradimensionalMonitorBlockEntity extends BlockEntity {
     public static final int MODE_SIZE = 0;
     public static final int MODE_STABILITY = 1;
+    private static final int MODE_COUNT = 2;
     public static final int SCAN_RADIUS = 12;
     private static final int SCAN_INTERVAL = 20;
     private static final double STABILITY_SPAN = 200.0D;
@@ -61,17 +62,20 @@ public class ExtradimensionalMonitorBlockEntity extends BlockEntity {
     }
 
     public void setMode(int newMode) {
-        if (mode != newMode) {
-            mode = newMode;
+        int normalized = Math.floorMod(newMode, MODE_COUNT);
+        if (mode != normalized) {
+            mode = normalized;
             setChanged();
             syncToClient();
+            notifyComparator();
         }
     }
 
     public void cycleMode() {
-        mode = mode == MODE_SIZE ? MODE_STABILITY : MODE_SIZE;
+        mode = (mode + 1) % MODE_COUNT;
         setChanged();
         syncToClient();
+        notifyComparator();
     }
 
     public @Nullable UUID getTargetId() {
@@ -82,10 +86,6 @@ public class ExtradimensionalMonitorBlockEntity extends BlockEntity {
         targetId = id;
         setChanged();
         syncToClient();
-    }
-
-    public int getClientTargetId() {
-        return -1;
     }
 
     public int getTicks() {
@@ -102,10 +102,6 @@ public class ExtradimensionalMonitorBlockEntity extends BlockEntity {
 
     public int getLastResult() {
         return lastResult;
-    }
-
-    public void setLastResult(int value) {
-        lastResult = value;
     }
 
     public AABB scanBox() {
@@ -141,9 +137,17 @@ public class ExtradimensionalMonitorBlockEntity extends BlockEntity {
         }
         Vec3 center = Vec3.atCenterOf(worldPosition);
         rifts.sort(Comparator.comparingDouble(r -> r.distanceToSqr(center)));
-        EntityFluxRift nearest = rifts.getFirst();
-        cachedTarget = nearest;
-        setTargetId(nearest.getUUID());
+        EntityFluxRift next = rifts.getFirst();
+        if (targetId != null) {
+            for (int i = 0; i < rifts.size(); i++) {
+                if (targetId.equals(rifts.get(i).getUUID())) {
+                    next = rifts.get((i + 1) % rifts.size());
+                    break;
+                }
+            }
+        }
+        cachedTarget = next;
+        setTargetId(next.getUUID());
     }
 
     public boolean hasSyncedTarget() {
@@ -182,11 +186,8 @@ public class ExtradimensionalMonitorBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
-        mode = input.getIntOr("Mode", MODE_SIZE);
+        mode = Math.floorMod(input.getIntOr("Mode", 0), MODE_COUNT);
         targetId = input.read("Target", UUIDUtil.CODEC).orElse(null);
-        syncedHasTarget = input.getBooleanOr("HasTarget", false);
-        syncedRiftSize = input.getIntOr("RiftSize", 0);
-        syncedRiftStability = input.getFloatOr("RiftStability", 0.0F);
     }
 
     @Override

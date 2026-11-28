@@ -38,8 +38,7 @@ public final class LinkerWorldRenderer {
                     .withTexture("Sampler0", FRAME_TEX)
                     .createRenderSetup());
 
-    private LinkerWorldRenderer() {
-    }
+    private static final Object2IntOpenHashMap<BlockPos> FRAME_COLORS = new Object2IntOpenHashMap<>();
 
     @SubscribeEvent
     static void registerPipelines(RegisterRenderPipelinesEvent event) {
@@ -66,7 +65,8 @@ public final class LinkerWorldRenderer {
         BlockPos boundSource = linkerStack.get(IRDataComponents.LINKER_BOUND_SOURCE.get());
         BlockPos highlight = linkerStack.get(IRDataComponents.LINKER_HIGHLIGHT_NODE.get());
 
-        Object2IntOpenHashMap<BlockPos> frameColors = new Object2IntOpenHashMap<>();
+        Object2IntOpenHashMap<BlockPos> frameColors = FRAME_COLORS;
+        frameColors.clear();
 
         if (highlight != null) {
             frameColors.put(highlight, 0);
@@ -80,7 +80,7 @@ public final class LinkerWorldRenderer {
         }
 
         if (boundSource != null) {
-            frameColors.put(boundSource, 0);
+            frameColors.putIfAbsent(boundSource, 0);
         }
 
         if (frameColors.isEmpty()) return;

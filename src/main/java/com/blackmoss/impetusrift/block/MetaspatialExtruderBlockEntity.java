@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -33,14 +34,18 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
 
 public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInteractWithCaster {
     private static final double EXCLUSION_RANGE = 32.0;
+    private static final double ALIGN_TOLERANCE = 2.0;
     private static final float VIS_PER_STEP = 0.25F;
     private static final int OPERATION_INTERVAL = 10;
     private static final double RIFT_OFFSET_Y = 6.5;
+    private static final int MAX_TARGET_SIZE = 100;
 
     private boolean operating = false;
+    private @Nullable UUID riftId;
     private EntityFluxRift rift;
     private int targetSize;
     private int lastSize;
@@ -131,7 +136,8 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
 
         operating = true;
         rift = created;
-        targetSize = data.size();
+        riftId = created.getUUID();
+        targetSize = Math.clamp(data.size(), 1, MAX_TARGET_SIZE);
         lastSize = 1;
         ticks = 0;
         level.playSound(
@@ -185,6 +191,7 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
         }
         List<EntityFluxRift> rifts = level.getEntitiesOfClass(EntityFluxRift.class,
                 new AABB(worldPosition).inflate(EXCLUSION_RANGE));
+        rifts.removeIf(rift -> !isAligned(rift));
         if (rifts.isEmpty()) {
             return null;
         }
@@ -193,9 +200,35 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
         return rifts.getFirst();
     }
 
+    @Nullable
+    private EntityFluxRift resolveRift() {
+        if (level == null) {
+            return null;
+        }
+        if (riftId == null) {
+            return findRift();
+        }
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return null;
+        }
+        Entity entity = serverLevel.getEntity(riftId);
+        if (entity instanceof EntityFluxRift found && isAligned(found)) {
+            return found;
+        }
+        return null;
+    }
+
+    private boolean isAligned(EntityFluxRift candidate) {
+        return Math.abs(candidate.getX() - (worldPosition.getX() + 0.5)) <= ALIGN_TOLERANCE
+                && Math.abs(candidate.getZ() - (worldPosition.getZ() + 0.5)) <= ALIGN_TOLERANCE
+                && Math.abs(candidate.getY() - (worldPosition.getY() + RIFT_OFFSET_Y)) <= ALIGN_TOLERANCE;
+    }
+
     private void failOperation() {
         if (level == null) {
             operating = false;
+            rift = null;
+            riftId = null;
             return;
         }
         if (rift != null) {
@@ -203,6 +236,8 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
         }
         AuraHelper.polluteAura(level, worldPosition, targetSize, true);
         operating = false;
+        rift = null;
+        riftId = null;
         level.playSound(
                 null,
                 worldPosition,
@@ -216,6 +251,7 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
 
     private void completeOperation() {
         rift = null;
+        riftId = null;
         operating = false;
         if (level != null) {
             level.playSound(
@@ -251,8 +287,14 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && !level.isClientSide() && operating && rift == null) {
-            rift = findRift();
+        if (level == null || level.isClientSide() || !operating || rift != null) {
+            return;
+        }
+        rift = resolveRift();
+        if (rift == null) {
+            operating = false;
+            riftId = null;
+            setChanged();
         }
     }
 
@@ -270,14 +312,30 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
         output.putBoolean("Operating", operating);
         output.putInt("TargetSize", targetSize);
         output.putInt("LastSize", lastSize);
+        if (riftId != null) {
+            output.putString("RiftId", riftId.toString());
+        }
     }
 
     @Override
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         operating = input.getBooleanOr("Operating", false);
-        targetSize = input.getIntOr("TargetSize", 0);
-        lastSize = input.getIntOr("LastSize", 0);
+        targetSize = Math.clamp(input.getIntOr("TargetSize", 0), 0, MAX_TARGET_SIZE);
+        lastSize = Math.clamp(input.getIntOr("LastSize", 0), 0, MAX_TARGET_SIZE);
+        riftId = parseUuid(input.getStringOr("RiftId", ""));
+    }
+
+    private static @Nullable UUID parseUuid(String value) {
+        if (value.isEmpty()) {
+            return null;
+        }
+        try {
+            return UUID.fromString(value);
+        } catch (IllegalArgumentException ignored) {
+            // 无效 UUID 视为未绑定，等待玩家重新触发
+            return null;
+        }
     }
 
     @Override

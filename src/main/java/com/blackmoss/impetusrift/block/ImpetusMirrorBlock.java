@@ -64,27 +64,36 @@ public class ImpetusMirrorBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof ImpetusMirrorBlockEntity mirror)) {
             return InteractionResult.PASS;
         }
+        handleLink(level, player, stack, mirror);
+        return InteractionResult.SUCCESS;
+    }
+
+    public static void handleLink(Level level, Player player, ItemStack stack, ImpetusMirrorBlockEntity mirror) {
+        if (level.isClientSide()) {
+            return;
+        }
+        BlockPos pos = mirror.getBlockPos();
 
         if (player.isShiftKeyDown()) {
             if (mirror.isBound()) {
                 mirror.unbind();
                 message(player, "mirror_unbound", ChatFormatting.YELLOW);
             }
-            return InteractionResult.SUCCESS;
+            return;
         }
 
         BlockPos bound = stack.get(IRDataComponents.LINKER_BOUND_SOURCE.get());
         if (bound == null) {
             message(player, "mirror_select_source", ChatFormatting.YELLOW);
-            return InteractionResult.SUCCESS;
+            return;
         }
         if (bound.equals(pos)) {
             message(player, "mirror_self", ChatFormatting.RED);
-            return InteractionResult.SUCCESS;
+            return;
         }
         if (!(level.getBlockEntity(bound) instanceof ImpetusMirrorBlockEntity source)) {
             message(player, "mirror_need_pair", ChatFormatting.RED);
-            return InteractionResult.SUCCESS;
+            return;
         }
 
         GlobalPos thisPos = GlobalPos.of(level.dimension(), pos);
@@ -92,17 +101,16 @@ public class ImpetusMirrorBlock extends BaseEntityBlock {
 
         if (mirror.isBound() && !thisPos.equals(mirror.getLink())) {
             message(player, "mirror_target_busy", ChatFormatting.RED);
-            return InteractionResult.SUCCESS;
+            return;
         }
         if (source.isBound() && !otherPos.equals(source.getLink())) {
             message(player, "mirror_source_busy", ChatFormatting.RED);
-            return InteractionResult.SUCCESS;
+            return;
         }
 
         mirror.bindTo(otherPos);
         stack.remove(IRDataComponents.LINKER_BOUND_SOURCE.get());
         message(player, "mirror_bound", ChatFormatting.GREEN);
-        return InteractionResult.SUCCESS;
     }
 
     @Nullable

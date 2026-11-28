@@ -179,9 +179,9 @@ public class RiftJarBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         hasRift = input.getIntOr("HasRift", 0) == 1;
         riftSeed = input.getIntOr("RiftSeed", 0);
-        riftStability = input.getIntOr("RiftStability", 0);
-        riftSize = input.getIntOr("RiftSize", 0);
-        lastStabilityUpdate = input.getLongOr("LastStabilityUpdate", 0);
+        riftStability = Math.clamp(input.getIntOr("RiftStability", 0), 0, 100);
+        riftSize = Math.clamp(input.getIntOr("RiftSize", 0), 0, 100);
+        lastStabilityUpdate = Math.max(0L, input.getLongOr("LastStabilityUpdate", 0));
     }
 
     @Override

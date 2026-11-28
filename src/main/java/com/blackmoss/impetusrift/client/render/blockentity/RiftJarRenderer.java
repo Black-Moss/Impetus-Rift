@@ -22,6 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public final class RiftJarRenderer implements BlockEntityRenderer<RiftJarBlockEntity, RiftJarRenderState> {
     private static final RenderType RIFT_GLOW_TYPE = RenderType.create("ir_rift_jar_glow",
@@ -53,6 +54,8 @@ public final class RiftJarRenderer implements BlockEntityRenderer<RiftJarBlockEn
     private static final float GIRTH_PER_SIZE = 1.0F / 300.0F;
     private static final float SIZE_PER_STEP = 3.0F;
     private static final float WANDER_ANGLE = 0.33F;
+
+    private @Nullable RiftTubeCache tubeCache;
 
     public RiftJarRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -123,26 +126,60 @@ public final class RiftJarRenderer implements BlockEntityRenderer<RiftJarBlockEn
     private static void calcSteps(List<Vec3> outPoints, List<Float> outWidths, int size, int seed) {
         outPoints.clear();
         outWidths.clear();
-        java.util.Random rand = new java.util.Random(seed);
+        Random rand = new Random(seed);
         Vec3 heading = new Vec3(rand.nextGaussian(), rand.nextGaussian(), rand.nextGaussian()).normalize();
         Arm right = new Arm(heading);
         Arm left = new Arm(heading.scale(-1.0));
-        int steps = Mth.ceil(size / SIZE_PER_STEP);
+        int steps = Math.max(1, Mth.ceil(size / SIZE_PER_STEP));
         float girth = size * GIRTH_PER_SIZE;
         float taper = girth / steps;
+        List<Vec3> rightPoints = new ArrayList<>(steps + 1);
+        List<Float> rightWidths = new ArrayList<>(steps + 1);
+        List<Vec3> leftPoints = new ArrayList<>(steps + 1);
+        List<Float> leftWidths = new ArrayList<>(steps + 1);
         for (int a = 0; a < steps; a++) {
             girth -= taper;
             right.wander(rand);
-            outPoints.add(right.advance(STEP_LENGTH));
-            outWidths.add(girth);
+            rightPoints.add(right.advance(STEP_LENGTH));
+            rightWidths.add(girth);
             left.wander(rand);
-            outPoints.addFirst(left.advance(STEP_LENGTH));
-            outWidths.addFirst(girth);
+            leftPoints.add(left.advance(STEP_LENGTH));
+            leftWidths.add(girth);
         }
-        outPoints.add(right.advance(TIP_LENGTH));
-        outWidths.add(0.0F);
-        outPoints.addFirst(left.advance(TIP_LENGTH));
-        outWidths.addFirst(0.0F);
+        rightPoints.add(right.advance(TIP_LENGTH));
+        rightWidths.add(0.0F);
+        leftPoints.add(left.advance(TIP_LENGTH));
+        leftWidths.add(0.0F);
+        for (int a = leftPoints.size() - 1; a >= 0; a--) {
+            outPoints.add(leftPoints.get(a));
+            outWidths.add(leftWidths.get(a));
+        }
+        outPoints.addAll(rightPoints);
+        outWidths.addAll(rightWidths);
+    }
+
+    private static @Nullable RiftTubeCache buildTubeCache(int size, int seed) {
+        List<Vec3> points = new ArrayList<>();
+        List<Float> widths = new ArrayList<>();
+        calcSteps(points, widths, size, seed);
+        if (points.size() <= 2) {
+            return null;
+        }
+        double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE, minZ = Double.MAX_VALUE;
+        double maxX = -Double.MAX_VALUE, maxY = -Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
+        for (Vec3 p : points) {
+            minX = Math.min(minX, p.x);
+            minY = Math.min(minY, p.y);
+            minZ = Math.min(minZ, p.z);
+            maxX = Math.max(maxX, p.x);
+            maxY = Math.max(maxY, p.y);
+            maxZ = Math.max(maxZ, p.z);
+        }
+        double halfWidthX = Math.max(Math.abs(minX), Math.abs(maxX)) + 0.075;
+        double halfWidthY = Math.max(Math.abs(minY), Math.abs(maxY)) + 0.075;
+        double halfWidthZ = Math.max(Math.abs(minZ), Math.abs(maxZ)) + 0.075;
+        return new RiftTubeCache(seed, size, points, widths,
+                (float) (0.3125 / halfWidthX), (float) (0.375 / halfWidthY), (float) (0.3125 / halfWidthZ));
     }
 
     @Override
@@ -175,18 +212,23 @@ public final class RiftJarRenderer implements BlockEntityRenderer<RiftJarBlockEn
             return;
         }
 
-        List<Vec3> points = new ArrayList<>();
-        List<Float> widths = new ArrayList<>();
-        calcSteps(points, widths, state.riftSize, state.riftSeed);
-
-        int count = points.size();
-        if (count <= 2) {
-            return;
+        RiftTubeCache cache = tubeCache;
+        if (cache == null || cache.seed() != state.riftSeed || cache.size() != state.riftSize) {
+            cache = buildTubeCache(state.riftSize, state.riftSeed);
+            if (cache == null) {
+                return;
+            }
+            tubeCache = cache;
         }
+
+        List<Vec3> points = cache.points();
+        List<Float> widths = cache.widths();
+        int count = points.size();
         Vec3[] centers = new Vec3[count];
         float[] radii = new float[count];
+        float baseTime = state.animationTime;
         for (int a = 0; a < count; a++) {
-            float time = state.animationTime;
+            float time = baseTime;
             if (a > count / 2) {
                 time -= a * TIME_OFFSET_PER_POINT;
             } else if (a < count / 2) {
@@ -202,27 +244,9 @@ public final class RiftJarRenderer implements BlockEntityRenderer<RiftJarBlockEn
             radii[a] = (float) (widths.get(a) * pulse);
         }
 
-        double minX = Double.MAX_VALUE, minY = Double.MAX_VALUE, minZ = Double.MAX_VALUE;
-        double maxX = -Double.MAX_VALUE, maxY = -Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
-        for (Vec3 p : points) {
-            minX = Math.min(minX, p.x);
-            minY = Math.min(minY, p.y);
-            minZ = Math.min(minZ, p.z);
-            maxX = Math.max(maxX, p.x);
-            maxY = Math.max(maxY, p.y);
-            maxZ = Math.max(maxZ, p.z);
-        }
-
-        double halfWidthX = Math.max(Math.abs(minX), Math.abs(maxX)) + 0.075;
-        double halfWidthY = Math.max(Math.abs(minY), Math.abs(maxY)) + 0.075;
-        double halfWidthZ = Math.max(Math.abs(minZ), Math.abs(maxZ)) + 0.075;
-        float scaleX = (float) (0.3125 / halfWidthX);
-        float scaleY = (float) (0.375 / halfWidthY);
-        float scaleZ = (float) (0.3125 / halfWidthZ);
-
         poseStack.pushPose();
         poseStack.translate(0.5, 0.375, 0.5);
-        poseStack.scale(scaleX, scaleY, scaleZ);
+        poseStack.scale(cache.scaleX(), cache.scaleY(), cache.scaleZ());
 
         for (int pass = 0; pass <= GLOW_PASSES; pass++) {
             RenderType type;
@@ -243,6 +267,16 @@ public final class RiftJarRenderer implements BlockEntityRenderer<RiftJarBlockEn
     @Override
     public int getViewDistance() {
         return 64;
+    }
+
+    private record RiftTubeCache(
+            int seed,
+            int size,
+            List<Vec3> points,
+            List<Float> widths,
+            float scaleX,
+            float scaleY,
+            float scaleZ) {
     }
 
     private static final class Arm {

@@ -106,7 +106,9 @@ public class ImpetusMirrorBlockEntity extends BlockEntity implements IImpetusNod
 
     @Override
     public boolean hasRecentEnergy() {
-        return level != null && (level.getGameTime() - lastEnergyGameTime) <= RECENT_ENERGY_WINDOW;
+        return level != null
+                && lastEnergyGameTime >= 0
+                && (level.getGameTime() - lastEnergyGameTime) <= RECENT_ENERGY_WINDOW;
     }
 
     @Override
@@ -297,6 +299,7 @@ public class ImpetusMirrorBlockEntity extends BlockEntity implements IImpetusNod
         output.storeNullable("Link", GlobalPos.CODEC, linked);
         output.putBoolean("Open", open);
         output.putLong("Flux", fluxProgress);
+        output.putLong("Buffer", buffer);
         output.putLong("LastEnergyTime", lastEnergyGameTime);
     }
 
@@ -307,7 +310,7 @@ public class ImpetusMirrorBlockEntity extends BlockEntity implements IImpetusNod
         open = input.getBooleanOr("Open", false);
         fluxProgress = input.getLongOr("Flux", 0L);
         lastEnergyGameTime = input.getLongOr("LastEnergyTime", -1L);
-        buffer = 0L;
+        buffer = Math.clamp(input.getLongOr("Buffer", 0L), 0L, MIRROR_CAPACITY);
     }
 
     @Override

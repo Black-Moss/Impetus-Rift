@@ -2,7 +2,7 @@ package com.blackmoss.impetusrift.event;
 
 import com.blackmoss.impetusrift.ImpetusRift;
 import com.blackmoss.impetusrift.config.ImpetusRiftClientConfig;
-import com.blackmoss.impetusrift.config.ImpetusRiftCommonConfig;
+import com.blackmoss.impetusrift.config.ImpetusRiftServerConfig;
 import com.blackmoss.impetusrift.energy.ElytraThrusterAccess;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.Map;
@@ -62,7 +63,7 @@ public final class ElytraThrusterEvent {
             return;
         }
 
-        int superMultiplier = ImpetusRiftCommonConfig.THRUSTER_SUPER_BOOST_MULTIPLIER.getAsInt();
+        int superMultiplier = ImpetusRiftServerConfig.THRUSTER_SUPER_BOOST_MULTIPLIER.getAsInt();
 
         if (jump && !lastJump && ElytraThrusterAccess.consumeFuel(chest, FUEL_PER_BOOST)) {
             fireworkBoost(player, 1.0D, false);
@@ -82,11 +83,20 @@ public final class ElytraThrusterEvent {
         if (jump
                 && SUPER_FIRED.getOrDefault(id, false)
                 && player.tickCount >= SUPER_RECHARGE_AT.getOrDefault(id, 0)
-                && player.getDeltaMovement().length() < ImpetusRiftCommonConfig.THRUSTER_SUPER_BOOST_MIN_SPEED.getAsDouble()
+                && player.getDeltaMovement().length() < ImpetusRiftServerConfig.THRUSTER_SUPER_BOOST_MIN_SPEED.getAsDouble()
                 && ElytraThrusterAccess.consumeFuel(chest, FUEL_PER_BOOST * superMultiplier)) {
             SUPER_RECHARGE_AT.put(id, player.tickCount + SUPER_RECHARGE_COOLDOWN);
             fireworkBoost(player, superMultiplier, true);
         }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        UUID id = event.getEntity().getUUID();
+        LAST_JUMP.remove(id);
+        HOLD_TICKS.remove(id);
+        SUPER_FIRED.remove(id);
+        SUPER_RECHARGE_AT.remove(id);
     }
 
     private static int superHoldTicks() {

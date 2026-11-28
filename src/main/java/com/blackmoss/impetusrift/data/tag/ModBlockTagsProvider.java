@@ -26,6 +26,10 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(IRBlocks.FLUX_INDUCER.get())
                 .add(IRBlocks.METASPATIAL_ACCUMULATOR.get())
                 .add(IRBlocks.METASPATIAL_EXTRUDER.get())
-                .add(IRBlocks.EXTRADIMENSIONAL_MONITOR.get());
+                .add(IRBlocks.EXTRADIMENSIONAL_MONITOR.get())
+                .add(IRBlocks.IMPETUS_RELAY.get())
+                .add(IRBlocks.IMPETUS_MIRROR.get())
+                .add(IRBlocks.IMPETUS_GATE.get())
+                .add(IRBlocks.RIFT_JAR.get());
     }
 }

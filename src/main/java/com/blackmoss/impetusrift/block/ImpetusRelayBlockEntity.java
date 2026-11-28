@@ -129,7 +129,9 @@ public class ImpetusRelayBlockEntity extends BlockEntity implements IImpetusNode
 
     @Override
     public boolean hasRecentEnergy() {
-        return level != null && (level.getGameTime() - lastEnergyGameTime) <= RECENT_ENERGY_WINDOW;
+        return level != null
+                && lastEnergyGameTime >= 0
+                && (level.getGameTime() - lastEnergyGameTime) <= RECENT_ENERGY_WINDOW;
     }
 
     @Override
@@ -146,7 +148,6 @@ public class ImpetusRelayBlockEntity extends BlockEntity implements IImpetusNode
     @Override
     protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
-        // 仅持久化连接目标与能量时间戳；buffer 为瞬时缓存，不写入磁盘（保持"不存储能量"）
         output.putLong("LastEnergyTime", lastEnergyGameTime);
         output.putInt("BeamTargets", connectedTargets.size());
         for (int i = 0; i < connectedTargets.size(); i++) {
@@ -161,7 +162,7 @@ public class ImpetusRelayBlockEntity extends BlockEntity implements IImpetusNode
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         lastEnergyGameTime = input.getLongOr("LastEnergyTime", -1L);
-        int count = input.getIntOr("BeamTargets", 0);
+        int count = Math.clamp(input.getIntOr("BeamTargets", 0), 0, 64);
         connectedTargets = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
             int x = input.getIntOr("BT" + i + "X", 0);

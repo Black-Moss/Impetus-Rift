@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
@@ -24,7 +25,7 @@ public interface IImpetusNode {
 
     BlockPos getNodePos();
 
-    Level getNodeLevel();
+    @Nullable Level getNodeLevel();
 
     ImpetusNodePorts getPorts();
 

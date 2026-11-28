@@ -64,7 +64,10 @@ public class ImpetusAltarBaseBlockEntity extends BlockEntity {
 
         level.setBlockAndUpdate(worldPosition, ImpetusAltarBaseBlock.setCell(state, clickedFace, false));
         if (!player.getAbilities().instabuild) {
-            player.getInventory().add(new ItemStack(getItemForUnit()));
+            ItemStack unit = new ItemStack(getItemForUnit());
+            if (!player.getInventory().add(unit)) {
+                player.drop(unit, false);
+            }
         }
         level.playSound(
                 null,

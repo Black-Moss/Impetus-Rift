@@ -105,6 +105,7 @@ public class ImpetusGateBlockEntity extends BlockEntity implements IImpetusNode 
         if (!simulate) {
             buffer += accepted;
             markRecentEnergy();
+            setChanged();
         }
         return accepted;
     }
@@ -118,6 +119,7 @@ public class ImpetusGateBlockEntity extends BlockEntity implements IImpetusNode 
         if (!simulate && extracted > 0L) {
             buffer -= extracted;
             markRecentEnergy();
+            setChanged();
         }
         return extracted;
     }
@@ -134,7 +136,9 @@ public class ImpetusGateBlockEntity extends BlockEntity implements IImpetusNode 
 
     @Override
     public boolean hasRecentEnergy() {
-        return level != null && (level.getGameTime() - lastEnergyGameTime) <= RECENT_ENERGY_WINDOW;
+        return level != null
+                && lastEnergyGameTime >= 0
+                && (level.getGameTime() - lastEnergyGameTime) <= RECENT_ENERGY_WINDOW;
     }
 
     private void markRecentEnergy() {
@@ -187,7 +191,7 @@ public class ImpetusGateBlockEntity extends BlockEntity implements IImpetusNode 
     @Override
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
-        buffer = input.getLongOr("Buffer", 0L);
+        buffer = Math.max(0L, input.getLongOr("Buffer", 0L));
         lastEnergyGameTime = input.getLongOr("LastEnergyTime", -1L);
         enabled = input.getBooleanOr("Enabled", true);
     }

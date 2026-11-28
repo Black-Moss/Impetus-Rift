@@ -2,7 +2,7 @@ package com.blackmoss.impetusrift.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-public final class ImpetusRiftCommonConfig {
+public final class ImpetusRiftServerConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.IntValue THRUSTER_SUPER_BOOST_MULTIPLIER = BUILDER

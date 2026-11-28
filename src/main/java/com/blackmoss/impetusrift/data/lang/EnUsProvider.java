@@ -52,7 +52,7 @@ public class EnUsProvider extends LazyCatLanguageProvider {
     }
 
     private void configuration() {
-        addConfiguration("title", "Impetus Rife Configuration");
+        addConfiguration("title", "Impetus Rift Configuration");
 
         addConfiguration("thruster_super_boost_hold_time", "Thruster Super Boost Hold Time");
 

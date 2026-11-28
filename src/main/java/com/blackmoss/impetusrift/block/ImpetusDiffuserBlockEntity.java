@@ -180,7 +180,7 @@ public class ImpetusDiffuserBlockEntity extends BlockEntity implements IImpetusN
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         active = input.getBooleanOr("Active", false);
-        ticks = input.getIntOr("Ticks", 0);
+        ticks = Math.max(0, input.getIntOr("Ticks", 0));
         input.child("EnergyStorage").ifPresent(energyStorage::readFromNBT);
     }
 

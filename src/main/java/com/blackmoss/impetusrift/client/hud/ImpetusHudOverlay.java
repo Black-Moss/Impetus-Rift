@@ -156,7 +156,7 @@ public final class ImpetusHudOverlay implements GuiLayer {
         int remaining = loc;
         float u = scroll;
         while (remaining > 0) {
-            int seg = (int) Math.min(remaining, BEAM_BAR_LENGTH - u);
+            int seg = Math.min(remaining, Math.max(1, (int) (BEAM_BAR_LENGTH - u)));
             graphics.blit(RenderPipelines.GUI_TEXTURED, BEAM,
                     x, -BAR_FILL_W / 2, u, BEAM_BAR_V,
                     seg, BAR_FILL_W, seg, BEAM_BAR_H,

@@ -1,6 +1,7 @@
 package com.blackmoss.impetusrift.block;
 
 import com.blackmoss.impetusrift.ImpetusRift;
+import com.blackmoss.impetusrift.energy.IntStateJournal;
 import com.blackmoss.impetusrift.energy.ImpetusEnergyStorage;
 import com.blackmoss.impetusrift.energy.network.IImpetusNode;
 import com.blackmoss.impetusrift.energy.network.ImpetusConnection;
@@ -39,6 +40,8 @@ public class ImpetusGeneratorBlockEntity extends BlockEntity implements IImpetus
 
     private final ImpetusEnergyStorage energyStorage = new ImpetusEnergyStorage(100);
     private int feBuffer;
+    private final IntStateJournal feJournal = new IntStateJournal(
+            () -> feBuffer, value -> feBuffer = value, this::markFeChanged);
     private boolean isActive = false;
     private int ticks;
     private List<BlockPos> connectedTargets = new ArrayList<>();
@@ -212,11 +215,17 @@ public class ImpetusGeneratorBlockEntity extends BlockEntity implements IImpetus
     @Override
     public int extract(int amount, @NonNull TransactionContext transaction) {
         int extracted = Math.min(amount, feBuffer);
-        if (extracted > 0) {
-            feBuffer -= extracted;
-            setChanged();
+        if (extracted <= 0) {
+            return 0;
         }
+        feJournal.record(transaction);
+        feBuffer -= extracted;
+        markFeChanged();
         return extracted;
+    }
+
+    private void markFeChanged() {
+        setChanged();
     }
 
     public int getFeStored() {
@@ -249,7 +258,7 @@ public class ImpetusGeneratorBlockEntity extends BlockEntity implements IImpetus
         super.loadAdditional(input);
         isActive = input.getIntOr("IsActive", 0) == 1;
         ticks = input.getIntOr("Ticks", 0);
-        feBuffer = input.getIntOr("FeBuffer", 0);
+        feBuffer = Math.clamp(input.getIntOr("FeBuffer", 0), 0, FE_CAPACITY);
         lastEnergyGameTime = input.getLongOr("LastEnergyTime", -1L);
         input.child("EnergyStorage").ifPresent(energyStorage::readFromNBT);
         int count = input.getIntOr("BeamTargets", 0);

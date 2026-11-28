@@ -313,15 +313,19 @@ public class ImpetusDrainerBlockEntity extends BlockEntity implements IImpetusNo
 
         long energyGain = calcEnergyForSize(riftSize);
         long accepted = energyStorage.receiveEnergy(energyGain, false);
-        if (accepted > 0) {
-            boundRift.resize(riftSize - 1);
-            boundRift.adjustStability(-1.0F);
-
-            if (boundRift.currentSize() <= 0) {
-                unbindRift();
+        if (accepted < energyGain) {
+            if (accepted > 0) {
+                energyStorage.setEnergy(energyStorage.getEnergyStored() - accepted);
             }
-            setChanged();
+            return;
         }
+        boundRift.resize(riftSize - 1);
+        boundRift.adjustStability(-1.0F);
+
+        if (boundRift.currentSize() <= 0) {
+            unbindRift();
+        }
+        setChanged();
     }
 
     protected final void syncToClient() {
@@ -333,7 +337,6 @@ public class ImpetusDrainerBlockEntity extends BlockEntity implements IImpetusNo
     @Override
     protected void saveAdditional(@NonNull ValueOutput output) {
         super.saveAdditional(output);
-        output.putBoolean("Active", active);
         output.putInt("Ticks", ticks);
         output.putLong("LastEnergyTime", lastEnergyGameTime);
         energyStorage.writeToNBT(output.child("EnergyStorage"));
@@ -349,8 +352,9 @@ public class ImpetusDrainerBlockEntity extends BlockEntity implements IImpetusNo
     @Override
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
-        active = input.getBooleanOr("Active", false);
-        ticks = input.getIntOr("Ticks", 0);
+        // 活跃状态由运行时重新绑定 rift 推导，不信任存档中的旧值
+        active = false;
+        ticks = Math.max(0, input.getIntOr("Ticks", 0));
         lastEnergyGameTime = input.getLongOr("LastEnergyTime", -1L);
         input.child("EnergyStorage").ifPresent(energyStorage::readFromNBT);
         int count = input.getIntOr("BeamTargets", 0);
