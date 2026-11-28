@@ -1,6 +1,6 @@
 package com.blackmoss.impetusrift.mixin;
 
-import com.blackmoss.impetusrift.block.AlembicNodeBlockEntity;
+import com.blackmoss.impetusrift.block.AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockPlaceholder;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
@@ -18,6 +18,6 @@ public abstract class BlockPlaceholderMixin implements EntityBlock {
         if (!state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER)) {
             return null;
         }
-        return new AlembicNodeBlockEntity(pos, state);
+        return new AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity(pos, state);
     }
 }

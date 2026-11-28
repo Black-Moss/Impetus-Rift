@@ -1,6 +1,6 @@
 package com.blackmoss.impetusrift.mixin;
 
-import com.blackmoss.impetusrift.block.AlembicNodeBlockEntity;
+import com.blackmoss.impetusrift.block.AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.content.essentia.advancedfurnace.BlockEntityAdvancedAlchemicalFurnace;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -82,14 +82,14 @@ public abstract class BlockEntityAdvancedAlchemicalFurnaceMixin extends BlockEnt
         if (points <= 0 || this.aspects.totalAmount() + points > BlockEntityAdvancedAlchemicalFurnace.MAX_ESSENTIA) {
             return;
         }
-        List<AlembicNodeBlockEntity> nodes = this.impetusrift$linkedAlembics();
+        List<AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity> nodes = this.impetusrift$linkedAlembics();
         if (nodes.isEmpty()) {
             return;
         }
         long perNode = (points * IMPETUS_ENERGY_PER_ASPECT + IMPETUS_ALEMBIC_COUNT - 1) / IMPETUS_ALEMBIC_COUNT;
-        perNode = Math.min(perNode, AlembicNodeBlockEntity.CAPACITY);
+        perNode = Math.min(perNode, AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity.CAPACITY);
         int contributors = 0;
-        for (AlembicNodeBlockEntity node : nodes) {
+        for (AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity node : nodes) {
             if (node.getEnergyStored() >= perNode) {
                 contributors++;
             }
@@ -103,7 +103,7 @@ public abstract class BlockEntityAdvancedAlchemicalFurnaceMixin extends BlockEnt
         if (this.heat < heatCost || this.perditio < materialCost || this.aqua < materialCost) {
             return;
         }
-        for (AlembicNodeBlockEntity node : nodes) {
+        for (AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity node : nodes) {
             if (node.getEnergyStored() >= perNode) {
                 node.consume(perNode);
             }
@@ -142,19 +142,19 @@ public abstract class BlockEntityAdvancedAlchemicalFurnaceMixin extends BlockEnt
             if (server.getBlockEntity(corner) != null) {
                 continue;
             }
-            server.getChunkAt(corner).addAndRegisterBlockEntity(new AlembicNodeBlockEntity(corner, state));
+            server.getChunkAt(corner).addAndRegisterBlockEntity(new AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity(corner, state));
         }
     }
 
     @Unique
-    private List<AlembicNodeBlockEntity> impetusrift$linkedAlembics() {
-        List<AlembicNodeBlockEntity> nodes = new ArrayList<>(IMPETUS_ALEMBIC_COUNT);
+    private List<AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity> impetusrift$linkedAlembics() {
+        List<AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity> nodes = new ArrayList<>(IMPETUS_ALEMBIC_COUNT);
         if (this.level == null) {
             return nodes;
         }
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos corner = this.getBlockPos().offset(direction.getStepX(), 1, direction.getStepZ());
-            if (this.level.getBlockEntity(corner) instanceof AlembicNodeBlockEntity node && node.getConnectedInputCount() > 0) {
+            if (this.level.getBlockEntity(corner) instanceof AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity node && node.getConnectedInputCount() > 0) {
                 nodes.add(node);
             }
         }

@@ -14,14 +14,14 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-public class AlembicNodeBlockEntity extends BlockEntity implements IImpetusNode {
+public class AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity extends BlockEntity implements IImpetusNode {
     public static final long CAPACITY = 1000L;
     private static final long MAX_RECEIVE = 500L;
 
     private final ImpetusEnergyStorage energy = new ImpetusEnergyStorage(CAPACITY, MAX_RECEIVE, CAPACITY);
 
-    public AlembicNodeBlockEntity(BlockPos pos, BlockState state) {
-        super(IRBlockEntities.ALEMBIC_NODE.get(), pos, state);
+    public AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity(BlockPos pos, BlockState state) {
+        super(IRBlockEntities.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get(), pos, state);
     }
 
     @Override

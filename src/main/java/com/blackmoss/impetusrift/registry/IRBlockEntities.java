@@ -66,7 +66,7 @@ public final class IRBlockEntities {
             BLOCK_ENTITIES.register("metaspatial_extruder",
                     () -> new BlockEntityType<>(MetaspatialExtruderBlockEntity::new, Set.of(IRBlocks.METASPATIAL_EXTRUDER.get())));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlembicNodeBlockEntity>> ALEMBIC_NODE =
-            BLOCK_ENTITIES.register("alembic_node",
-                    () -> new BlockEntityType<>(AlembicNodeBlockEntity::new, Set.of(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get())));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity>> ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER =
+            BLOCK_ENTITIES.register("advanced_alchemical_furnace_alembic_placeholder",
+                    () -> new BlockEntityType<>(AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity::new, Set.of(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get())));
 }
