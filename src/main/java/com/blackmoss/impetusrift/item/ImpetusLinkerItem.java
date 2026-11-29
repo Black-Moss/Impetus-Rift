@@ -1,10 +1,10 @@
 package com.blackmoss.impetusrift.item;
 
-import com.blackmoss.impetusrift.block.ImpetusMirrorBlock;
-import com.blackmoss.impetusrift.block.ImpetusMirrorBlockEntity;
 import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import com.blackmoss.impetusrift.api.network.ImpetusConnection;
 import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
+import com.blackmoss.impetusrift.block.ImpetusMirrorBlock;
+import com.blackmoss.impetusrift.block.ImpetusMirrorBlockEntity;
 import com.blackmoss.impetusrift.registry.IRDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -27,7 +27,7 @@ public class ImpetusLinkerItem extends Item {
     }
 
     private static String formatPos(BlockPos pos) {
-        return "(" + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + ")";
+        return "(%d, %d, %d)".formatted(pos.getX(), pos.getY(), pos.getZ());
     }
 
     private static MutableComponent colored(String key, ChatFormatting color, Object... args) {

@@ -41,7 +41,7 @@ public class ImpetusRift {
         IRBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         IRDataComponents.DATA_COMPONENTS.register(modEventBus);
         IRRecipeSerializers.SERIALIZERS.register(modEventBus);
-        IRIngredientTypes.register(modEventBus);
+        IRIngredientTypes.INGREDIENT_TYPES.register(modEventBus);
         IRCreativeModeTabs.CREATIVE_MODE_TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.CLIENT, ImpetusRiftClientConfig.SPEC);

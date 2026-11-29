@@ -1,8 +1,8 @@
 package com.blackmoss.impetusrift.block;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.api.energy.IntStateJournal;
 import com.blackmoss.impetusrift.api.energy.ImpetusEnergyStorage;
+import com.blackmoss.impetusrift.api.energy.IntStateJournal;
 import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import com.blackmoss.impetusrift.api.network.ImpetusConnection;
 import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
@@ -42,22 +42,22 @@ public class ImpetusGeneratorBlockEntity extends BlockEntity implements IImpetus
     private static final long DEFAULT_CAPACITY = 100L;
 
     private final ImpetusEnergyStorage energyStorage = new ImpetusEnergyStorage(capacity());
-
-    private static long capacity() {
-        return ImpetusRiftServerConfig.capacity(
-                ImpetusRiftServerConfig.IMPETUS_GENERATOR_CAPACITY, DEFAULT_CAPACITY);
-    }
+    private final IntStateJournal feJournal;
     private int feBuffer;
-    private final IntStateJournal feJournal = new IntStateJournal(
-            () -> feBuffer, value -> feBuffer = value, this::markFeChanged);
     private boolean isActive = false;
     private int ticks;
     private List<BlockPos> connectedTargets = new ArrayList<>();
     private long lastEnergyGameTime = -1L;
-
     public ImpetusGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(IRBlockEntities.IMPETUS_GENERATOR.get(), pos, state);
         this.ticks = (int) (Math.random() * 10);
+        feJournal = new IntStateJournal(
+                () -> feBuffer, value -> feBuffer = value, this::markFeChanged);
+    }
+
+    private static long capacity() {
+        return ImpetusRiftServerConfig.capacity(
+                ImpetusRiftServerConfig.IMPETUS_GENERATOR_CAPACITY, DEFAULT_CAPACITY);
     }
 
     public static void staticTick(

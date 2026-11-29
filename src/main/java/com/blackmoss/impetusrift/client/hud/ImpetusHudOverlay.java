@@ -1,10 +1,10 @@
 package com.blackmoss.impetusrift.client.hud;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.api.item.ElytraThrusterAccess;
 import com.blackmoss.impetusrift.api.energy.ImpetusChargeDisplay;
 import com.blackmoss.impetusrift.api.energy.ImpetusChargeProfile;
 import com.blackmoss.impetusrift.api.energy.ImpetusRechargeAccess;
+import com.blackmoss.impetusrift.api.item.ElytraThrusterAccess;
 import com.blackmoss.impetusrift.registry.IRItems;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
@@ -73,8 +73,12 @@ public final class ImpetusHudOverlay implements GuiLayer {
         return thrusterIcon;
     }
 
-    private static void markChanged(Map<EquipmentSlot, Integer> last, Map<EquipmentSlot, Integer> ticks,
-                                    EquipmentSlot slot, int value, LocalPlayer player) {
+    private static void markChanged(
+            Map<EquipmentSlot, Integer> last,
+            Map<EquipmentSlot, Integer> ticks,
+            EquipmentSlot slot,
+            int value,
+            LocalPlayer player) {
         Integer previous = last.put(slot, value);
         if (previous == null || previous != value) {
             ticks.put(slot, player.tickCount);

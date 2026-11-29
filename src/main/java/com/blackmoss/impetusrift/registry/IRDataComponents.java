@@ -1,8 +1,8 @@
 package com.blackmoss.impetusrift.registry;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.api.item.ElytraThruster;
 import com.blackmoss.impetusrift.api.energy.ImpetusChargeProfile;
+import com.blackmoss.impetusrift.api.item.ElytraThruster;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;

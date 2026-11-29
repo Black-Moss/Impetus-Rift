@@ -24,20 +24,18 @@ public abstract class BlockEntityVoidSiphonMixin extends BlockEntity {
     @Unique
     public final ImpetusEnergyStorage impetusrift$energyStorage = new ImpetusEnergyStorage(
             impetusrift$voidSiphonCapacity(), impetusrift$voidSiphonCapacity(), 0);
-
-    @Unique
-    private static long impetusrift$voidSiphonCapacity() {
-        return ImpetusRiftServerConfig.capacity(ImpetusRiftServerConfig.VOID_SIPHON_CAPACITY, 100L);
-    }
-
     @Shadow
     private int progress;
-
     @Shadow
     private int ticks;
 
     public BlockEntityVoidSiphonMixin(BlockEntityType<?> type, BlockPos worldPosition, BlockState blockState) {
         super(type, worldPosition, blockState);
+    }
+
+    @Unique
+    private static long impetusrift$voidSiphonCapacity() {
+        return ImpetusRiftServerConfig.capacity(ImpetusRiftServerConfig.VOID_SIPHON_CAPACITY, 100L);
     }
 
     @Inject(method = "serverTick", at = @At("TAIL"))

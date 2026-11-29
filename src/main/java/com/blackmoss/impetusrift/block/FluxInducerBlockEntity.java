@@ -49,15 +49,15 @@ public class FluxInducerBlockEntity extends BlockEntity implements IEssentiaTran
     public static final int MAX_RANGE = 12;
     public static final int GROW_INTERVAL = 5;
     private static final int SUCTION = 128;
-
+    private final IntStateJournal storedJournal;
     private int storedEssentia;
     private int ticks;
     private long revision;
-    private final IntStateJournal storedJournal = new IntStateJournal(
-            () -> storedEssentia, value -> storedEssentia = value, this::markStoredChanged);
 
     public FluxInducerBlockEntity(BlockPos pos, BlockState state) {
         super(IRBlockEntities.FLUX_INDUCER.get(), pos, state);
+        storedJournal = new IntStateJournal(
+                () -> storedEssentia, value -> storedEssentia = value, this::markStoredChanged);
     }
 
     public static int essentiaRequiredFor(int riftSize) {

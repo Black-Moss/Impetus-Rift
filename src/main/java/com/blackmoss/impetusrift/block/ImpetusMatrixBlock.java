@@ -23,6 +23,14 @@ public class ImpetusMatrixBlock extends BaseEntityBlock {
         super(properties);
     }
 
+    private static void alignPedestal(Level level, BlockPos pos, Direction facing) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ImpetusAltarBaseBlock
+                && state.getValue(ImpetusAltarBaseBlock.FACING) != facing) {
+            level.setBlockAndUpdate(pos, state.setValue(ImpetusAltarBaseBlock.FACING, facing));
+        }
+    }
+
     @Override
     protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
@@ -64,14 +72,6 @@ public class ImpetusMatrixBlock extends BaseEntityBlock {
         }
         alignPedestal(level, pos.below(), Direction.UP);
         alignPedestal(level, pos.above(), Direction.DOWN);
-    }
-
-    private static void alignPedestal(Level level, BlockPos pos, Direction facing) {
-        BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof ImpetusAltarBaseBlock
-                && state.getValue(ImpetusAltarBaseBlock.FACING) != facing) {
-            level.setBlockAndUpdate(pos, state.setValue(ImpetusAltarBaseBlock.FACING, facing));
-        }
     }
 
     @Nullable

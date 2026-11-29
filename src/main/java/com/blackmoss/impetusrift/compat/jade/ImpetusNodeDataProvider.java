@@ -1,11 +1,11 @@
 package com.blackmoss.impetusrift.compat.jade;
 
 import com.blackmoss.impetusrift.ImpetusRift;
+import com.blackmoss.impetusrift.api.network.IImpetusNode;
+import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
 import com.blackmoss.impetusrift.block.ExtradimensionalMonitorBlockEntity;
 import com.blackmoss.impetusrift.block.ImpetusDrainerBlockEntity;
 import com.blackmoss.impetusrift.block.ImpetusGateBlockEntity;
-import com.blackmoss.impetusrift.api.network.IImpetusNode;
-import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
 import com.leclowndu93150.thaumaturge.content.entity.EntityFluxRift;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;

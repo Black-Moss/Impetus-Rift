@@ -12,9 +12,9 @@ public final class IRRecipeSerializers {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, ImpetusRift.MODID);
 
-    public static final Supplier<RecipeSerializer<ThrusterUpgradeRecipe>> THRUSTER_UPGRADE =
-            SERIALIZERS.register("thruster_upgrade", () -> ThrusterUpgradeRecipe.SERIALIZER);
+    public static final Supplier<RecipeSerializer<ThrusterUpgradeRecipe>> THRUSTER_UPGRADE;
 
-    private IRRecipeSerializers() {
+    static {
+        THRUSTER_UPGRADE = SERIALIZERS.register("thruster_upgrade", () -> ThrusterUpgradeRecipe.SERIALIZER);
     }
 }

@@ -28,7 +28,6 @@ public final class IRBlocks {
     public static final DeferredBlock<MetaspatialExtruderBlock> METASPATIAL_EXTRUDER = impetusMachine("metaspatial_extruder", MetaspatialExtruderBlock::new);
     public static final DeferredBlock<ExtradimensionalMonitorBlock> EXTRADIMENSIONAL_MONITOR = impetusMachine("extradimensional_monitor", ExtradimensionalMonitorBlock::new);
 
-    // 裂隙罐子
     public static final DeferredBlock<RiftJarBlock> RIFT_JAR = BLOCKS.registerBlock(
             "rift_jar", RiftJarBlock::new, props -> props
                     .mapColor(MapColor.NONE)

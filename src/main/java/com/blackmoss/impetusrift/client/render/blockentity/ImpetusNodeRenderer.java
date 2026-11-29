@@ -1,7 +1,7 @@
 package com.blackmoss.impetusrift.client.render.blockentity;
 
-import com.blackmoss.impetusrift.client.render.ImpetusEnergyBeamRenderer;
 import com.blackmoss.impetusrift.api.network.IImpetusNode;
+import com.blackmoss.impetusrift.client.render.ImpetusEnergyBeamRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;

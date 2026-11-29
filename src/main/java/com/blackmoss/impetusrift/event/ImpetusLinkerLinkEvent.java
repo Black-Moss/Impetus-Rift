@@ -15,9 +15,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid = ImpetusRift.MODID)
 public final class ImpetusLinkerLinkEvent {
-    private ImpetusLinkerLinkEvent() {
-    }
-
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();

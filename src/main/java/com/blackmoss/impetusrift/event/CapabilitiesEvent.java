@@ -10,9 +10,6 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 @EventBusSubscriber(modid = ImpetusRift.MODID)
 public final class CapabilitiesEvent {
-    private CapabilitiesEvent() {
-    }
-
     @SubscribeEvent
     public static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(

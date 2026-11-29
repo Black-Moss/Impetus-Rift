@@ -1,9 +1,9 @@
 package com.blackmoss.impetusrift.block;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.api.item.ElytraThrusterAccess;
 import com.blackmoss.impetusrift.api.energy.ImpetusEnergyStorage;
 import com.blackmoss.impetusrift.api.energy.ImpetusRechargeAccess;
+import com.blackmoss.impetusrift.api.item.ElytraThrusterAccess;
 import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
 import com.blackmoss.impetusrift.api.network.ImpetusNodePorts;
@@ -37,17 +37,16 @@ public class ImpetusDiffuserBlockEntity extends BlockEntity implements IImpetusN
     private static final double SCAN_RADIUS = 7.0;
 
     private final ImpetusEnergyStorage energyStorage = new ImpetusEnergyStorage(capacity(), capacity(), capacity());
+    private boolean active = false;
+    private int ticks;
+    public ImpetusDiffuserBlockEntity(BlockPos pos, BlockState state) {
+        super(IRBlockEntities.IMPETUS_DIFFUSER.get(), pos, state);
+        this.ticks = (int) (Math.random() * SCAN_INTERVAL);
+    }
 
     private static long capacity() {
         return ImpetusRiftServerConfig.capacity(
                 ImpetusRiftServerConfig.IMPETUS_DIFFUSER_CAPACITY, DEFAULT_BUFFER_CAPACITY);
-    }
-    private boolean active = false;
-    private int ticks;
-
-    public ImpetusDiffuserBlockEntity(BlockPos pos, BlockState state) {
-        super(IRBlockEntities.IMPETUS_DIFFUSER.get(), pos, state);
-        this.ticks = (int) (Math.random() * SCAN_INTERVAL);
     }
 
     public static void staticTick(

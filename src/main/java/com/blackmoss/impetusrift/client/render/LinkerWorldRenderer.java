@@ -1,8 +1,8 @@
 package com.blackmoss.impetusrift.client.render;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.client.network.ClientConnectionCache;
 import com.blackmoss.impetusrift.api.network.ImpetusConnection;
+import com.blackmoss.impetusrift.client.network.ClientConnectionCache;
 import com.blackmoss.impetusrift.item.ImpetusLinkerItem;
 import com.blackmoss.impetusrift.registry.IRDataComponents;
 import com.leclowndu93150.thaumaturge.client.effect.pipeline.TTFXPipelines;

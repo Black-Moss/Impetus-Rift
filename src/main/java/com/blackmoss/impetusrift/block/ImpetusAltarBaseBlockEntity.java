@@ -24,13 +24,13 @@ public class ImpetusAltarBaseBlockEntity extends BlockEntity {
     public static final int MAX_TOTAL_UNITS = 8;
     private static final long DEFAULT_ENERGY_PER_UNIT = 500L;
 
+    public ImpetusAltarBaseBlockEntity(BlockPos pos, BlockState state) {
+        super(IRBlockEntities.IMPETUS_ALTAR_BASE.get(), pos, state);
+    }
+
     public static long energyPerUnit() {
         return ImpetusRiftServerConfig.capacity(
                 ImpetusRiftServerConfig.IMPETUS_CELL_CAPACITY, DEFAULT_ENERGY_PER_UNIT);
-    }
-
-    public ImpetusAltarBaseBlockEntity(BlockPos pos, BlockState state) {
-        super(IRBlockEntities.IMPETUS_ALTAR_BASE.get(), pos, state);
     }
 
     public InteractionResult handleInteraction(Player player, InteractionHand hand, Direction clickedFace) {

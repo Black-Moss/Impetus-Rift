@@ -1,15 +1,15 @@
 package com.blackmoss.impetusrift.data;
 
-import com.blackmoss.impetusrift.registry.IRBlocks;
-import com.blackmoss.lazycat.recipe.thaumaturge.DustTriggerMultiblockBuilder;
-import com.blackmoss.thaumaturgeadditions.registry.TAItems;
 import com.blackmoss.impetusrift.ImpetusRift;
+import com.blackmoss.impetusrift.registry.IRBlocks;
 import com.blackmoss.impetusrift.registry.IRItems;
 import com.blackmoss.lazycat.api.recipe.thaumaturge.ThaumaturgeUtils;
 import com.blackmoss.lazycat.recipe.LazyCatRecipeProvider;
 import com.blackmoss.lazycat.recipe.thaumaturge.ArcaneShapedBuilder;
 import com.blackmoss.lazycat.recipe.thaumaturge.CrucibleBuilder;
+import com.blackmoss.lazycat.recipe.thaumaturge.DustTriggerMultiblockBuilder;
 import com.blackmoss.lazycat.recipe.thaumaturge.InfusionBuilder;
+import com.blackmoss.thaumaturgeadditions.registry.TAItems;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;

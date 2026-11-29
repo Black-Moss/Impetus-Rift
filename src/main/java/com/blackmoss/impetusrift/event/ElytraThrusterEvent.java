@@ -1,9 +1,9 @@
 package com.blackmoss.impetusrift.event;
 
 import com.blackmoss.impetusrift.ImpetusRift;
+import com.blackmoss.impetusrift.api.item.ElytraThrusterAccess;
 import com.blackmoss.impetusrift.config.ImpetusRiftClientConfig;
 import com.blackmoss.impetusrift.config.ImpetusRiftServerConfig;
-import com.blackmoss.impetusrift.api.item.ElytraThrusterAccess;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -31,9 +31,6 @@ public final class ElytraThrusterEvent {
     private static final Map<UUID, Integer> HOLD_TICKS = new ConcurrentHashMap<>();
     private static final Map<UUID, Boolean> SUPER_FIRED = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> SUPER_RECHARGE_AT = new ConcurrentHashMap<>();
-
-    private ElytraThrusterEvent() {
-    }
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {

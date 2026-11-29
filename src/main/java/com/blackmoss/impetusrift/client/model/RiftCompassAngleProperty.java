@@ -16,9 +16,6 @@ public class RiftCompassAngleProperty implements RangeSelectItemModelProperty {
 
     private final RiftCompassAngleState state = new RiftCompassAngleState(true);
 
-    public RiftCompassAngleProperty() {
-    }
-
     @Override
     public float get(
             @NonNull ItemStack itemStack,

@@ -44,20 +44,19 @@ public class ImpetusDrainerBlockEntity extends BlockEntity implements IImpetusNo
     private static final long MAX_TRANSFER = 100L;
 
     private final ImpetusEnergyStorage energyStorage = new ImpetusEnergyStorage(capacity(), MAX_TRANSFER);
-
-    private static long capacity() {
-        return ImpetusRiftServerConfig.capacity(
-                ImpetusRiftServerConfig.IMPETUS_DRAINER_CAPACITY, DEFAULT_BUFFER_CAPACITY);
-    }
     private boolean active = false;
     private int ticks;
     private List<BlockPos> connectedTargets = new ArrayList<>();
     private @Nullable EntityFluxRift boundRift;
     private long lastEnergyGameTime = -1L;
-
     public ImpetusDrainerBlockEntity(BlockPos pos, BlockState state) {
         super(IRBlockEntities.IMPETUS_DRAINER.get(), pos, state);
         this.ticks = (int) (Math.random() * SCAN_INTERVAL);
+    }
+
+    private static long capacity() {
+        return ImpetusRiftServerConfig.capacity(
+                ImpetusRiftServerConfig.IMPETUS_DRAINER_CAPACITY, DEFAULT_BUFFER_CAPACITY);
     }
 
     public static void staticTick(

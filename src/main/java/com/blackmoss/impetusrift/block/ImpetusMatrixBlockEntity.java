@@ -67,20 +67,20 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
         this.ticks = (int) (Math.random() * STABILITY_DECAY_INTERVAL);
     }
 
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        if (level != null && !level.isClientSide()) {
-            updateInstalledUnits();
-        }
-    }
-
     public static void staticTick(
             Level level,
             BlockPos pos,
             BlockState state,
             ImpetusMatrixBlockEntity matrix) {
         matrix.tick();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide()) {
+            updateInstalledUnits();
+        }
     }
 
     public boolean checkLocation() {

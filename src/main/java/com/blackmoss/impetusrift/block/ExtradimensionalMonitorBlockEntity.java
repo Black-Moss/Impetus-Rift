@@ -30,8 +30,8 @@ import java.util.UUID;
 public class ExtradimensionalMonitorBlockEntity extends BlockEntity {
     public static final int MODE_SIZE = 0;
     public static final int MODE_STABILITY = 1;
-    private static final int MODE_COUNT = 2;
     public static final int SCAN_RADIUS = 12;
+    private static final int MODE_COUNT = 2;
     private static final int SCAN_INTERVAL = 20;
     private static final double STABILITY_SPAN = 200.0D;
     private static final double SIZE_FULL_SCALE = 100.0D;

@@ -21,13 +21,13 @@ public class AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity extends Bloc
 
     private final ImpetusEnergyStorage energy = new ImpetusEnergyStorage(capacity(), MAX_RECEIVE, capacity());
 
+    public AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity(BlockPos pos, BlockState state) {
+        super(IRBlockEntities.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get(), pos, state);
+    }
+
     public static long capacity() {
         return ImpetusRiftServerConfig.capacity(
                 ImpetusRiftServerConfig.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER_CAPACITY, DEFAULT_CAPACITY);
-    }
-
-    public AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity(BlockPos pos, BlockState state) {
-        super(IRBlockEntities.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get(), pos, state);
     }
 
     @Override

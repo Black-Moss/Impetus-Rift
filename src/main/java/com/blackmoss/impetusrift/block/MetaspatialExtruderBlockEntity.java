@@ -64,6 +64,18 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
         mover.tick();
     }
 
+    private static @Nullable UUID parseUuid(String value) {
+        if (value.isEmpty()) {
+            return null;
+        }
+        try {
+            return UUID.fromString(value);
+        } catch (IllegalArgumentException ignored) {
+            // 无效 UUID 视为未绑定，等待玩家重新触发
+            return null;
+        }
+    }
+
     private void tick() {
         if (level == null || level.isClientSide() || !operating) {
             return;
@@ -325,18 +337,6 @@ public class MetaspatialExtruderBlockEntity extends BlockEntity implements IInte
         targetSize = Math.clamp(input.getIntOr("TargetSize", 0), 0, MAX_TARGET_SIZE);
         lastSize = Math.clamp(input.getIntOr("LastSize", 0), 0, MAX_TARGET_SIZE);
         riftId = parseUuid(input.getStringOr("RiftId", ""));
-    }
-
-    private static @Nullable UUID parseUuid(String value) {
-        if (value.isEmpty()) {
-            return null;
-        }
-        try {
-            return UUID.fromString(value);
-        } catch (IllegalArgumentException ignored) {
-            // 无效 UUID 视为未绑定，等待玩家重新触发
-            return null;
-        }
     }
 
     @Override

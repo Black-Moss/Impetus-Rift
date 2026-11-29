@@ -1,8 +1,8 @@
 package com.blackmoss.impetusrift.network;
 
 import com.blackmoss.impetusrift.ImpetusRift;
-import com.blackmoss.impetusrift.client.network.ClientConnectionCache;
 import com.blackmoss.impetusrift.api.network.ImpetusConnection;
+import com.blackmoss.impetusrift.client.network.ClientConnectionCache;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;

@@ -11,9 +11,6 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public final class PayloadsEvent {
     private static final String VERSION = "1";
 
-    private PayloadsEvent() {
-    }
-
     @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(VERSION);

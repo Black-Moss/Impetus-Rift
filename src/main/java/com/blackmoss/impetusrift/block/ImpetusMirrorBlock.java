@@ -36,38 +36,6 @@ public class ImpetusMirrorBlock extends BaseEntityBlock {
         player.sendOverlayMessage(Component.translatable(MSG_PREFIX + key).withStyle(color));
     }
 
-    @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
-
-    @Override
-    public @NonNull RenderShape getRenderShape(@NonNull BlockState state) {
-        return RenderShape.MODEL;
-    }
-
-    @Override
-    protected @NonNull InteractionResult useItemOn(
-            @NonNull ItemStack stack,
-            @NonNull BlockState state,
-            @NonNull Level level,
-            @NonNull BlockPos pos,
-            @NonNull Player player,
-            @NonNull InteractionHand hand,
-            @NonNull BlockHitResult hitResult) {
-        if (!stack.is(IRItems.IMPETUS_LINKER.get())) {
-            return InteractionResult.PASS;
-        }
-        if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
-        }
-        if (!(level.getBlockEntity(pos) instanceof ImpetusMirrorBlockEntity mirror)) {
-            return InteractionResult.PASS;
-        }
-        handleLink(level, player, stack, mirror);
-        return InteractionResult.SUCCESS;
-    }
-
     public static void handleLink(Level level, Player player, ItemStack stack, ImpetusMirrorBlockEntity mirror) {
         if (level.isClientSide()) {
             return;
@@ -111,6 +79,38 @@ public class ImpetusMirrorBlock extends BaseEntityBlock {
         mirror.bindTo(otherPos);
         stack.remove(IRDataComponents.LINKER_BOUND_SOURCE.get());
         message(player, "mirror_bound", ChatFormatting.GREEN);
+    }
+
+    @Override
+    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public @NonNull RenderShape getRenderShape(@NonNull BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    protected @NonNull InteractionResult useItemOn(
+            @NonNull ItemStack stack,
+            @NonNull BlockState state,
+            @NonNull Level level,
+            @NonNull BlockPos pos,
+            @NonNull Player player,
+            @NonNull InteractionHand hand,
+            @NonNull BlockHitResult hitResult) {
+        if (!stack.is(IRItems.IMPETUS_LINKER.get())) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!(level.getBlockEntity(pos) instanceof ImpetusMirrorBlockEntity mirror)) {
+            return InteractionResult.PASS;
+        }
+        handleLink(level, player, stack, mirror);
+        return InteractionResult.SUCCESS;
     }
 
     @Nullable
