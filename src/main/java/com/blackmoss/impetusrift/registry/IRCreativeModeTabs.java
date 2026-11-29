@@ -1,6 +1,7 @@
 package com.blackmoss.impetusrift.registry;
 
 import com.blackmoss.impetusrift.ImpetusRift;
+import com.leclowndu93150.thaumaturge.registry.TTCreativeTabs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -17,6 +18,7 @@ public class IRCreativeModeTabs {
                 () -> CreativeModeTab.builder()
                         .title(Component.translatable("itemGroup.impetusrift.impetusrift"))
                         .icon(() -> IRItems.RIFT_JAR.get().getDefaultInstance())
+                        .withTabsBefore(TTCreativeTabs.THAUMATURGE.getId())
                         .displayItems((_, output) -> {
                             output.accept(IRItems.IMPETUS_DRAINER.get());
                             output.accept(IRItems.IMPETUS_DIFFUSER.get());
