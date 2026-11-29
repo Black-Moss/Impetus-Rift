@@ -7,6 +7,7 @@ import com.blackmoss.impetusrift.api.energy.ImpetusRechargeAccess;
 import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
 import com.blackmoss.impetusrift.api.network.ImpetusNodePorts;
+import com.blackmoss.impetusrift.config.ImpetusRiftServerConfig;
 import com.blackmoss.impetusrift.registry.IRBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -30,12 +31,17 @@ import java.util.List;
 
 @SuppressWarnings("unused")
 public class ImpetusDiffuserBlockEntity extends BlockEntity implements IImpetusNode {
-    private static final long BUFFER_CAPACITY = 500L;
+    private static final long DEFAULT_BUFFER_CAPACITY = 500L;
     private static final long CHARGE_PER_ITEM = 25L;
     private static final int SCAN_INTERVAL = 20;
     private static final double SCAN_RADIUS = 7.0;
 
-    private final ImpetusEnergyStorage energyStorage = new ImpetusEnergyStorage(BUFFER_CAPACITY, BUFFER_CAPACITY, BUFFER_CAPACITY);
+    private final ImpetusEnergyStorage energyStorage = new ImpetusEnergyStorage(capacity(), capacity(), capacity());
+
+    private static long capacity() {
+        return ImpetusRiftServerConfig.capacity(
+                ImpetusRiftServerConfig.IMPETUS_DIFFUSER_CAPACITY, DEFAULT_BUFFER_CAPACITY);
+    }
     private boolean active = false;
     private int ticks;
 

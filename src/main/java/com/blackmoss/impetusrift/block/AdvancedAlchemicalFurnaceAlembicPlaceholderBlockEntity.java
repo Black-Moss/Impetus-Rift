@@ -4,6 +4,7 @@ import com.blackmoss.impetusrift.api.energy.ImpetusEnergyStorage;
 import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
 import com.blackmoss.impetusrift.api.network.ImpetusNodePorts;
+import com.blackmoss.impetusrift.config.ImpetusRiftServerConfig;
 import com.blackmoss.impetusrift.registry.IRBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -15,10 +16,15 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public class AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity extends BlockEntity implements IImpetusNode {
-    public static final long CAPACITY = 1000L;
+    private static final long DEFAULT_CAPACITY = 1000L;
     private static final long MAX_RECEIVE = 500L;
 
-    private final ImpetusEnergyStorage energy = new ImpetusEnergyStorage(CAPACITY, MAX_RECEIVE, CAPACITY);
+    private final ImpetusEnergyStorage energy = new ImpetusEnergyStorage(capacity(), MAX_RECEIVE, capacity());
+
+    public static long capacity() {
+        return ImpetusRiftServerConfig.capacity(
+                ImpetusRiftServerConfig.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER_CAPACITY, DEFAULT_CAPACITY);
+    }
 
     public AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity(BlockPos pos, BlockState state) {
         super(IRBlockEntities.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.get(), pos, state);

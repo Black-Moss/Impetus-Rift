@@ -60,6 +60,14 @@ public class ZhCnProvider extends LazyCatLanguageProvider {
         addConfiguration("thruster_super_boost_min_speed", "助推器超级加速最小速度");
 
         addConfiguration("impetus_drainer_extract_interval", "元动汲取仪汲取间隔");
+
+        addConfiguration("impetus_machine_capacity", "元动机械容量");
+        addConfiguration("impetus_machine_capacity.advanced_alchemical_furnace_alembic_placeholder_capacity", "荒古炼金炉蒸馏器容量");
+        addConfiguration("impetus_machine_capacity.impetus_cell_capacity", "元动单元容量");
+        addConfiguration("impetus_machine_capacity.impetus_diffuser_capacity", "元动弥散仪容量");
+        addConfiguration("impetus_machine_capacity.impetus_drainer_capacity", "元动汲取仪容量");
+        addConfiguration("impetus_machine_capacity.impetus_generator_capacity", "元动发电机容量");
+        addConfiguration("impetus_machine_capacity.void_siphon_capacity", "虚空吸管容量");
     }
 
     private void jade() {

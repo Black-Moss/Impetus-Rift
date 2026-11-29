@@ -60,6 +60,14 @@ public class EnUsProvider extends LazyCatLanguageProvider {
         addConfiguration("thruster_super_boost_min_speed", "Thruster Super Boost Min Speed");
 
         addConfiguration("impetus_drainer_extract_interval", "Impetus Drainer Extract Interval");
+
+        addConfiguration("impetus_machine_capacity", "Impetus Machine Capacity");
+        addConfiguration("impetus_machine_capacity.advanced_alchemical_furnace_alembic_placeholder_capacity", "Advanced Alchemical Alembic Placeholder Capacity");
+        addConfiguration("impetus_machine_capacity.impetus_cell_capacity", "Impetus Cell Capacity");
+        addConfiguration("impetus_machine_capacity.impetus_diffuser_capacity", "Impetus Diffuser Capacity");
+        addConfiguration("impetus_machine_capacity.impetus_drainer_capacity", "Impetus Drainer Capacity");
+        addConfiguration("impetus_machine_capacity.impetus_generator_capacity", "Impetus Generator Capacity");
+        addConfiguration("impetus_machine_capacity.void_siphon_capacity", "Void Siphon Capacity");
     }
 
     private void jade() {

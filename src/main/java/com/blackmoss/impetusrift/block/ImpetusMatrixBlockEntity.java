@@ -137,7 +137,7 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
 
         if (total != installedUnits) {
             installedUnits = total;
-            long newCapacity = installedUnits * ImpetusAltarBaseBlockEntity.ENERGY_PER_UNIT;
+            long newCapacity = installedUnits * ImpetusAltarBaseBlockEntity.energyPerUnit();
             energyStorage.setCapacity(newCapacity);
             trimExcessConnections(Math.clamp(installedUnits, 0, ImpetusAltarBaseBlockEntity.MAX_TOTAL_UNITS));
             setChanged();
@@ -391,7 +391,7 @@ public class ImpetusMatrixBlockEntity extends BlockEntity
         ticks = Math.max(0, input.getIntOr("Ticks", 0));
         installedUnits = Math.clamp(input.getIntOr("InstalledUnits", 0), 0, ImpetusAltarBaseBlockEntity.MAX_TOTAL_UNITS * 2);
         input.child("EnergyStorage").ifPresent(energyStorage::readFromNBT);
-        energyStorage.setCapacity(installedUnits * ImpetusAltarBaseBlockEntity.ENERGY_PER_UNIT);
+        energyStorage.setCapacity(installedUnits * ImpetusAltarBaseBlockEntity.energyPerUnit());
         int count = Math.clamp(input.getIntOr("BeamTargets", 0), 0, 64);
         connectedTargets = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {

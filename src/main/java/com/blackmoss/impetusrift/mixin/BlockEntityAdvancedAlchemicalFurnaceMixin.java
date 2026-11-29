@@ -87,7 +87,7 @@ public abstract class BlockEntityAdvancedAlchemicalFurnaceMixin extends BlockEnt
             return;
         }
         long perNode = (points * IMPETUS_ENERGY_PER_ASPECT + IMPETUS_ALEMBIC_COUNT - 1) / IMPETUS_ALEMBIC_COUNT;
-        perNode = Math.min(perNode, AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity.CAPACITY);
+        perNode = Math.min(perNode, AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity.capacity());
         int contributors = 0;
         for (AdvancedAlchemicalFurnaceAlembicPlaceholderBlockEntity node : nodes) {
             if (node.getEnergyStored() >= perNode) {

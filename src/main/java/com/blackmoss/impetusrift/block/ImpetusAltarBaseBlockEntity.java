@@ -1,5 +1,6 @@
 package com.blackmoss.impetusrift.block;
 
+import com.blackmoss.impetusrift.config.ImpetusRiftServerConfig;
 import com.blackmoss.impetusrift.item.ImpetusCellItem;
 import com.blackmoss.impetusrift.registry.IRBlockEntities;
 import com.blackmoss.impetusrift.registry.IRItems;
@@ -21,7 +22,12 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ImpetusAltarBaseBlockEntity extends BlockEntity {
     public static final int MAX_UNITS_PER_FACE = 1;
     public static final int MAX_TOTAL_UNITS = 8;
-    public static final long ENERGY_PER_UNIT = 500L;
+    private static final long DEFAULT_ENERGY_PER_UNIT = 500L;
+
+    public static long energyPerUnit() {
+        return ImpetusRiftServerConfig.capacity(
+                ImpetusRiftServerConfig.IMPETUS_CELL_CAPACITY, DEFAULT_ENERGY_PER_UNIT);
+    }
 
     public ImpetusAltarBaseBlockEntity(BlockPos pos, BlockState state) {
         super(IRBlockEntities.IMPETUS_ALTAR_BASE.get(), pos, state);
@@ -90,7 +96,7 @@ public class ImpetusAltarBaseBlockEntity extends BlockEntity {
     }
 
     public long getAdditionalCapacity() {
-        return getInstalledUnitCount() * ENERGY_PER_UNIT;
+        return getInstalledUnitCount() * energyPerUnit();
     }
 
     private void notifyMatrix() {

@@ -7,6 +7,7 @@ import com.blackmoss.impetusrift.api.network.IImpetusNode;
 import com.blackmoss.impetusrift.api.network.ImpetusConnection;
 import com.blackmoss.impetusrift.api.network.ImpetusNetworkManager;
 import com.blackmoss.impetusrift.api.network.ImpetusNodePorts;
+import com.blackmoss.impetusrift.config.ImpetusRiftServerConfig;
 import com.blackmoss.impetusrift.registry.IRBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,8 +39,14 @@ public class ImpetusGeneratorBlockEntity extends BlockEntity implements IImpetus
     private static final int MAX_PUSH = 40;
     private static final int FE_PER_IMPETUS = 20;
     private static final long MAX_CONVERT = 5;
+    private static final long DEFAULT_CAPACITY = 100L;
 
-    private final ImpetusEnergyStorage energyStorage = new ImpetusEnergyStorage(100);
+    private final ImpetusEnergyStorage energyStorage = new ImpetusEnergyStorage(capacity());
+
+    private static long capacity() {
+        return ImpetusRiftServerConfig.capacity(
+                ImpetusRiftServerConfig.IMPETUS_GENERATOR_CAPACITY, DEFAULT_CAPACITY);
+    }
     private int feBuffer;
     private final IntStateJournal feJournal = new IntStateJournal(
             () -> feBuffer, value -> feBuffer = value, this::markFeChanged);
