@@ -94,6 +94,10 @@ public abstract class BlockEntityAdvancedAlchemicalFurnaceMixin extends BlockEnt
                 contributors++;
             }
         }
+        if (nodes.size() >= IMPETUS_ALEMBIC_COUNT && contributors < IMPETUS_ALEMBIC_COUNT) {
+            ci.cancel();
+            return;
+        }
         if (contributors == 0) {
             return;
         }
@@ -125,6 +129,13 @@ public abstract class BlockEntityAdvancedAlchemicalFurnaceMixin extends BlockEnt
     @Inject(method = "syncAssembly", at = @At("TAIL"))
     private void impetusrift$ensureNodesOnSync(ServerLevel server, BlockPos pos, CallbackInfo ci) {
         this.impetusrift$ensureAlembicNodes();
+    }
+
+    @Inject(method = "rechargeReserves", at = @At("HEAD"), cancellable = true)
+    private void impetusrift$skipVisRechargeWhenImpetusOnly(ServerLevel server, BlockPos pos, CallbackInfo ci) {
+        if (this.impetusrift$linkedAlembics().size() >= IMPETUS_ALEMBIC_COUNT) {
+            ci.cancel();
+        }
     }
 
     @Unique
